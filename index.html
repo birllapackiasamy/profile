@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Presentations</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Presentations</h1>
+    <p class="subtitle">A collection of presentations.</p>
+  </header>
+
+  <main id="list" class="grid">
+    <p class="empty" hidden>No presentations yet.</p>
+  </main>
+
+  <footer>
+    <p>birlla.com</p>
+  </footer>
+
+  <script>
+    async function render() {
+      const list = document.getElementById("list");
+      const res = await fetch("manifest.json", { cache: "no-store" });
+      const items = await res.json();
+
+      if (items.length === 0) {
+        list.querySelector(".empty").hidden = false;
+        return;
+      }
+
+      for (const item of items) {
+        const card = document.createElement("a");
+        card.className = "card";
+        card.href = `presentations/${item.file}`;
+        card.target = "_blank";
+        card.rel = "noopener";
+
+        const title = document.createElement("h2");
+        title.textContent = item.title;
+
+        const date = document.createElement("time");
+        date.textContent = new Date(item.date).toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+
+        card.append(title, date);
+        list.append(card);
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
