@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a team of four became four teams</title>
+<meta name="description" content="We got faster. Then the bottleneck moved. How AI took a lean team of four from one big modernisation to four initiatives at once, one bottleneck at a time.">
+<meta name="author" content="Birlla Packiasamy">
+<link rel="canonical" href="https://birllapackiasamy.github.io/profile/presentations/how-a-team-of-four-became-four-teams.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How a team of four became four teams">
+<meta property="og:description" content="We got faster. Then the bottleneck moved. How AI took a lean team of four from one big modernisation to four initiatives at once, one bottleneck at a time.">
+<meta property="og:url" content="https://birllapackiasamy.github.io/profile/presentations/how-a-team-of-four-became-four-teams.html">
+<meta property="og:image" content="https://birllapackiasamy.github.io/profile/presentations/how-a-team-of-four-became-four-teams.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:author" content="Birlla Packiasamy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How a team of four became four teams">
+<meta name="twitter:description" content="We got faster. Then the bottleneck moved. How AI took a lean team of four from one big modernisation to four initiatives at once, one bottleneck at a time.">
+<meta name="twitter:image" content="https://birllapackiasamy.github.io/profile/presentations/how-a-team-of-four-became-four-teams.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a first-person scroll story for engineers and the people they build with
+   IDEA a transit line: one route, six stations, and a magenta jam that keeps moving down it
+   PICTURE the route drawn large under the title with the bottleneck travelling; a slim copy tracks the reader
+   COLOUR oxford blue band and night ground, white panels, magenta for the bottleneck, grey for "then"
+   TYPE Red Hat Display 700 + Red Hat Text
+   LAYOUT title band with the route full width beneath; one reading column, wide interactive figures; phone: title, route, text */
+:root{color-scheme:light;--bg:#fbfbfd;--ink:#141821;--muted:#586074;--band:#0b1f4b;--panel:#f1f4f9;--panel2:#ffffff;--line:#dde2ec;--acc:#d4105a;--now:#0b1f4b;--then:#8b91a1;--press:#0b1f4b;--good:#0e7a4e;--warn:#9a5700;--shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px -16px rgba(16,24,40,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,58px)}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.col{max-width:720px;margin-inline:auto}
+.wide{max-width:1080px;margin-inline:auto}
+.hero{background:radial-gradient(1200px 420px at 15% 0%,#e3e9f8 0%,transparent 70%),linear-gradient(180deg,#eef2fa 0%,#f6f8fc 75%,var(--bg) 100%);color:var(--ink);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.hero .dek{font-size:clamp(18px,2.2vw,21px);color:#3c4457;max-width:44em;margin-top:18px}
+.hero .by{color:var(--muted);font-size:15px;margin-top:6px}
+#route{position:relative;height:180px;margin-top:20px}
+#route svg{position:absolute;inset:0;width:100%;height:100%}
+.rl{stroke:#b8c2d8;stroke-width:3}
+.rs{fill:#fff;stroke:var(--now);stroke-width:3}
+.rt{fill:#3c4457;font:500 14px "Red Hat Text",sans-serif}
+.tk{fill:var(--acc)}
+.halo{fill:var(--acc);opacity:.18}
+.tl{fill:var(--acc);font:700 13px "Red Hat Text",sans-serif}
+#tok{transition:transform .9s cubic-bezier(.6,0,.3,1)}
+.track{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.trk-in{display:flex;align-items:center;gap:6px 14px;max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.trk-key{flex:none;display:inline-flex;align-items:center;gap:7px;font:700 13px "Red Hat Text",sans-serif;color:var(--muted);white-space:nowrap}
+.trk-key i{width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+.track ol{list-style:none;margin:0;padding:10px 0;display:flex;gap:0;flex:1;min-width:0;overflow-x:auto;position:relative;scrollbar-width:none}
+.track ol::-webkit-scrollbar{display:none}
+.track li{flex:1 0 auto;position:relative}
+.track li+li::before{content:"";position:absolute;left:-50%;right:50%;top:12px;height:2px;background:var(--line)}
+.track li.past::before,.track li.on::before{background:var(--now)}
+.track a{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;font-size:13px;color:var(--muted);padding:6px 8px;min-height:44px}
+.track .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
+.track li.past .dot{border-color:var(--now);background:var(--now)}
+.track li.on .dot{border-color:var(--acc);background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent)}
+.track li.on a{color:var(--ink);font-weight:700}
+.track{position:fixed;top:0;left:0;right:0;transform:translateY(-110%);transition:transform .35s ease,box-shadow .35s ease}
+.track.show{transform:none;box-shadow:0 8px 20px -14px rgba(16,24,40,.28)}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}
+@media(max-width:600px){.trk-in{gap:4px 8px}.trk-key{font-size:12px;gap:5px}.trk-key i{width:10px;height:10px;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}.track ol{padding:6px 0}.track a{font-size:12px;padding:4px 5px;min-height:40px;gap:3px}.track .dot{width:12px;height:12px}.track li+li::before{top:9px}}
+.stop{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.badge{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--press);color:#fff;font:700 18px "Red Hat Display",sans-serif}
+.stopname{font-size:15px;color:var(--muted)}
+section.band+section.band{border-top:1px solid var(--line)}
+.alt{background:var(--panel)}
+.pull{font:700 clamp(26px,3.6vw,36px)/1.15 "Red Hat Display",sans-serif;letter-spacing:-.02em;margin:28px 0;max-width:20em}
+.pull em{font-style:normal;color:var(--acc)}
+.fig{margin:28px auto;background:var(--panel2);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:clamp(16px,2.6vw,28px)}
+.alt .fig{background:var(--panel2)}
+.figcap{font-size:14px;color:var(--muted);margin:14px 0 0}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:26px;padding:3px;gap:3px;margin-bottom:18px;background:var(--panel)}
+.seg button{font:500 15px "Red Hat Text",sans-serif;border:0;background:transparent;color:var(--muted);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--press);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[data-panel][hidden]{display:none}
+.btn{font:700 15px "Red Hat Text",sans-serif;border:0;border-radius:10px;background:var(--acc);color:#fff;padding:12px 18px;min-height:44px;cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.cost{background:var(--panel);border-radius:12px;padding:16px 18px;margin:22px 0}
+.alt .cost{background:var(--panel2)}
+.cost b{color:var(--acc)}
+.next{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px}
+.next p{margin:0;flex:1 1 22em}
+.next a{flex:none;text-decoration:none;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;gap:8px;background:var(--panel2)}
+.next a span{color:var(--acc)}
+.sample{font-size:13px;color:var(--muted)}
+/* cold open */
+.ticket{max-width:520px;border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--panel);position:relative}
+.ticket .k{font-size:13px;color:var(--muted)}
+.ticket h3{margin:4px 0 10px}
+.ticket ul{margin:6px 0 10px;padding-left:20px;color:var(--muted)}
+.ticket .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.chip{display:inline-block;font-size:13px;line-height:1.3;border-radius:999px;padding:4px 10px;border:1px solid var(--line);background:var(--panel2);white-space:nowrap}
+.chip.ok{border-color:color-mix(in srgb,var(--good) 50%,transparent);color:var(--good)}
+.chip.unk{border-color:color-mix(in srgb,var(--warn) 55%,transparent);color:var(--warn)}
+.chip.bad{border-color:color-mix(in srgb,var(--acc) 55%,transparent);color:var(--acc)}
+.stamp{margin-top:14px;border:2px dashed var(--acc);color:var(--acc);border-radius:10px;padding:10px 12px;font-weight:700;font-size:15px}
+.stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;padding-top:10px;perspective:900px}
+.step{position:relative;transform:rotateX(14deg);transform-origin:bottom}
+.step .face{background:var(--panel);border:1px solid var(--line);border-radius:10px 10px 0 0;padding:12px 10px;min-height:96px;display:flex;flex-direction:column;gap:8px;justify-content:space-between}
+.step .face b{font-size:15px;line-height:1.25}
+.step .riser{background:linear-gradient(var(--now),color-mix(in srgb,var(--now) 55%,var(--bg)));border-radius:0 0 8px 8px}
+.step:nth-child(1) .riser{height:24px}.step:nth-child(2) .riser{height:52px}.step:nth-child(3) .riser{height:80px}.step:nth-child(4) .riser{height:108px}.step:nth-child(5) .riser{height:136px}
+.step .n{font:700 13px "Red Hat Display",sans-serif;color:var(--muted)}
+@media(max-width:640px){.stairs{grid-template-columns:minmax(0,1fr);gap:8px}.step{transform:none}.step .face{min-height:0;border-radius:10px;flex-direction:row;align-items:center;flex-wrap:wrap;justify-content:flex-start;gap:6px 10px}.step .face b{flex:1 1 10em}.step .riser{display:none}.step:nth-child(2){margin-left:12px}.step:nth-child(3){margin-left:24px}.step:nth-child(4){margin-left:36px}.step:nth-child(5){margin-left:48px}}
+/* ladders */
+.ladders{display:grid;grid-template-columns:9.5em repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+.ladders .rh{font-size:14px;color:var(--muted);align-self:center}
+.rung{border:1px solid var(--line);border-radius:10px;padding:12px;font-weight:700;font-size:15px;color:var(--then);background:var(--panel);transition:all .3s}
+.rung.lit{color:var(--ink);border-color:var(--now);background:color-mix(in srgb,var(--now) 10%,var(--panel2))}
+.rung.cur{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.ladctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+input[type=range]{accent-color:var(--acc);width:min(320px,100%);height:44px}
+#ladtxt{margin:12px 0 0;min-height:3.2em}
+@media(max-width:640px){.ladders{grid-template-columns:repeat(2,minmax(0,1fr))}.ladders .rh{grid-column:1/-1}}
+/* e2e */
+.e2e{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.sys{border:1px solid var(--line);border-radius:12px;padding:14px 12px;background:var(--panel);position:relative;transition:all .35s}
+.sys b{display:block;font-size:15px;line-height:1.25;margin-bottom:8px}
+.sys .needs{display:flex;flex-wrap:wrap;gap:6px}
+.sys .ck{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.sys.done{border-color:var(--good);background:color-mix(in srgb,var(--good) 9%,var(--panel2))}
+.sys.done .ck{border-color:var(--good);background:var(--good)}
+.sys.done .ck::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fig.skill .needs{display:none}
+.fig.hand .runrow{display:none}
+.runrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+#e2eout{font-weight:700;color:var(--good)}
+@media(max-width:700px){.e2e{grid-template-columns:minmax(0,1fr)}}
+/* dashboards */
+.queue{display:flex;flex-direction:column;gap:10px;max-width:520px}
+.bub{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:15px}
+.bub small{display:block;color:var(--muted);font-size:13px}
+.dash h3{margin-bottom:4px}
+.rows{display:grid;grid-template-columns:3.2em 5.5em minmax(0,1fr) minmax(0,1fr);gap:8px 12px;align-items:center;margin-top:14px;font-size:15px}
+.rows .hd{font-size:13px;color:var(--muted)}
+.rows .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:14px;border-radius:7px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:7px}
+.bar.f i{background:var(--acc)}
+.bar.e i{background:var(--warn)}
+.qa{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel);max-width:620px}
+.qa p{margin:0 0 8px}
+.qa .q{font-weight:700}
+/* explainer */
+.slide{aspect-ratio:16/9;max-width:560px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:22px 26px;display:flex;flex-direction:column}
+.slide h3{margin-bottom:12px}
+.slide ul{margin:0;padding-left:20px;color:var(--muted)}
+.flow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:30px}
+.flow::before{content:"";position:absolute;left:12.5%;right:12.5%;top:32px;height:3px;background:var(--line)}
+.flow button{position:relative;z-index:1;font:500 15px "Red Hat Text",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:30px 10px 12px;cursor:pointer;min-height:44px;text-align:center}
+.flow button::before{content:"";position:absolute;top:-1px;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--panel2);border:3px solid var(--now)}
+.flow button[aria-pressed=true]{border-color:var(--now);font-weight:700}
+.ftok{position:absolute;top:21px;left:calc(12.5% - 4.5px);width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 22%,transparent);z-index:2;animation:ride 6s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes ride{0%,12%{left:calc(12.5% - 4.5px)}25%,37%{left:calc(37.5% - 1.5px)}50%,62%{left:calc(62.5% + 1.5px)}75%,100%{left:calc(87.5% + 4.5px)}}
+#flowtxt{margin:16px 0 0;min-height:3.2em}
+/* explainer: slide to explainer */
+.xhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.xchip{font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--panel2);transition:border-color .4s,background .4s,color .4s}
+.xchip b{color:var(--ink)}
+.xfig.on .xchip{border-color:var(--now);color:var(--ink);background:color-mix(in srgb,var(--now) 10%,var(--panel2))}
+.xstage{position:relative;height:var(--hs,340px);transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.xfig.on .xstage{height:var(--he,280px)}
+.xslide{position:absolute;border:1px solid var(--line);border-radius:6px;background:var(--panel);box-shadow:0 10px 28px -18px rgba(0,0,0,.45);transition:opacity .45s,transform .45s}
+.xslide .xst{position:absolute;left:44px;top:26px;font:700 24px/1.2 "Red Hat Display",sans-serif}
+.xslide .xfoot{position:absolute;right:16px;bottom:12px;font-size:12px;color:var(--muted)}
+.xfig.on .xslide{opacity:0;transform:scale(1.04);pointer-events:none}
+.xwires{position:absolute;left:0;top:0;width:100%;opacity:0;transition:opacity .4s .5s;overflow:visible;pointer-events:none}
+.xfig.on .xwires{opacity:1}
+.xwires .e{stroke:color-mix(in srgb,var(--muted) 75%,transparent);stroke-width:2;fill:none}
+.xwires .e.dash{stroke-dasharray:5 5}
+.xwires .tok{fill:var(--acc)}
+.xn{position:absolute;left:var(--sl);top:var(--st);width:var(--sw);height:var(--sh);margin:0;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font:400 16px/1.35 "Red Hat Text",sans-serif;text-align:left;cursor:default;transition:left .75s cubic-bezier(.2,.8,.2,1),top .75s cubic-bezier(.2,.8,.2,1),width .75s cubic-bezier(.2,.8,.2,1),height .75s,background .4s,border-color .4s,border-radius .75s,color .4s,box-shadow .3s;transition-delay:calc(var(--i)*70ms)}
+.xn:disabled{opacity:1}
+.xn .ts,.xn .tn{position:absolute;inset:0;display:flex;align-items:center;transition:opacity .35s}
+.xn .ts::before{content:"\2022";flex:none;margin-right:12px;color:var(--muted)}
+.xn .tn{justify-content:center;text-align:center;padding:0 8px;font:700 16px/1.25 "Red Hat Display",sans-serif;opacity:0}
+.xfig.on .xn{left:var(--nl);top:var(--nt);width:var(--nw);height:var(--nh);background:var(--panel2);border-color:var(--line);border-radius:12px;color:var(--ink);cursor:pointer}
+.xfig.on .xn .ts{opacity:0}
+.xfig.on .xn .tn{opacity:1;transition-delay:.35s}
+.xfig.on .xn.rq{border-style:dashed}
+.xn.sel{border-color:var(--now)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--now) 22%,transparent)}
+.xn.bad{border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 9%,var(--panel2))!important}
+.xn .cnt{position:absolute;top:-11px;right:-8px;font:700 11.5px/1 "Red Hat Text",sans-serif;background:var(--acc);color:#fff;border-radius:999px;padding:4px 8px;opacity:0;transition:opacity .3s;white-space:nowrap}
+.xn .cnt.show{opacity:1}
+.xinfo{margin:14px 0 0;min-height:2.9em;font-size:16px}
+.xctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+#xdown[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.xrun{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.xrh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.xsteps{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px;font-size:15px}
+.xsteps li{display:flex;gap:10px;align-items:center;color:var(--muted)}
+.xsteps li::before{content:"";flex:none;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:2px solid var(--line)}
+.xsteps li.run{color:var(--ink)}
+.xsteps li.run::before{border-color:var(--now);border-top-color:transparent;animation:xspin .8s linear infinite}
+.xsteps li.done{color:var(--ink)}
+.xsteps li.done::before{content:"\2713";border-color:var(--good);color:var(--good);font:700 11px/14px "Red Hat Text",sans-serif;text-align:center}
+@keyframes xspin{to{transform:rotate(360deg)}}
+#xtiles{transition:opacity .4s}
+#xtiles.idle{opacity:.3}
+@media(max-width:640px){.xslide .xst{left:22px;top:22px;font-size:20px}.xn{font-size:15px}.xn .tn{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.xn,.xslide,.xwires,.xn .ts,.xn .tn{transition:none}.xsteps li.run::before{animation:none}}
+/* three shapes of work */
+#shapes .xrh{margin-bottom:6px}
+.sl{border-top:1px solid var(--line);padding:14px 0 4px}
+#shapes .sl:first-of-type{border-top:0}
+.slh{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
+.slh b{font:700 17px "Red Hat Display",sans-serif}
+.slh span{color:var(--muted);font-size:14px}
+.slh em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:999px;padding:2px 9px}
+.lsvg{display:block;width:100%;height:100px;overflow:visible;margin-top:6px}
+.lsvg .tr{fill:none;stroke:color-mix(in srgb,var(--muted) 55%,transparent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lsvg .tr.pg{stroke:color-mix(in srgb,var(--acc) 70%,transparent);stroke-width:5}
+.lsvg .tr.bad{stroke:var(--acc)}
+.lsvg text{font:500 12px "Red Hat Text",sans-serif;fill:var(--muted)}
+.lsvg .usr{fill:var(--ink);font-weight:700}
+.lsvg .dot{fill:var(--now);stroke:var(--panel2);stroke-width:2}
+.lsvg .ring{fill:none;stroke:var(--acc);stroke-width:3;opacity:0;transition:opacity .25s}
+.lsvg .ring.on{opacity:1;animation:rpulse 1s ease-in-out infinite}
+@keyframes rpulse{50%{stroke-width:6;opacity:.55}}
+.lsvg .flash{fill:var(--acc);font-weight:700;opacity:0;transition:opacity .3s}
+.lsvg .flash.on{opacity:1}
+.slr{margin:4px 0 8px;min-height:1.45em;font-size:15px;color:var(--ink)}
+.lane.ours .slr{font-weight:700}
+@media (prefers-reduced-motion:reduce){.lsvg .ring.on{animation:none}}
+.hook{font:700 21px/1.4 "Red Hat Display",sans-serif;color:var(--ink);margin-top:26px}
+/* team then and now */
+.tthen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tteam{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.tname{font:700 17px "Red Hat Display",sans-serif}
+.trole,.tbar{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--panel2);font-size:14.5px;font-weight:600}
+.tdevs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tdevs i{width:22px;height:22px;border-radius:50%;background:var(--now);box-shadow:inset 0 -6px 0 color-mix(in srgb,#fff 22%,transparent)}
+.tdevs em{font-style:normal;font-size:13.5px;color:var(--muted);margin-left:4px}
+.tnote{font-size:13.5px;color:var(--muted)}
+.tshare{grid-column:1/-1;border:1.5px dashed color-mix(in srgb,var(--muted) 55%,transparent);border-radius:10px;padding:9px 12px;font-size:14.5px;text-align:center;color:var(--muted)}
+.tnow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tnow .dm{grid-column:1/-1;grid-row:1;background:var(--now);color:#fff;border-color:var(--now);text-align:center}
+.tnow .po{text-align:center;background:color-mix(in srgb,var(--now) 8%,var(--panel2))}
+.tnow .po1{grid-column:1/3;grid-row:2}.tnow .po2{grid-column:3;grid-row:2}.tnow .po3{grid-column:4;grid-row:2}
+.tsq{grid-row:3;border:1.5px solid var(--now);border-radius:12px;padding:12px;background:var(--panel2);display:flex;flex-direction:column;gap:8px}
+.sqa{grid-column:1}.sqb{grid-column:2}.sqc{grid-column:3}.sqd{grid-column:4}
+.tsq b{font:700 16px "Red Hat Display",sans-serif}
+.tinit{font-size:13.5px;font-weight:700;color:var(--acc)}
+.tprog{display:block;height:8px;border-radius:999px;background:var(--panel);overflow:hidden}
+.tprog i{display:block;height:100%;width:0;border-radius:999px;background:var(--acc)}
+#tfig.live .tprog i{animation:tfill var(--d) ease-in-out infinite}
+@keyframes tfill{0%{width:0}80%{width:100%}100%{width:100%}}
+.tnow .tsh{grid-column:1/-1;text-align:center;border:1.5px dashed color-mix(in srgb,var(--muted) 50%,transparent);background:var(--panel)}
+.tnow .tdes{grid-row:4}.tnow .tqa{grid-row:5}
+.tchips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tchips span{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel);font-size:13.5px;color:var(--muted);flex:1 1 180px}
+.tchips b{font:700 19px "Red Hat Display",sans-serif;color:var(--ink)}
+#tfig [data-panel]:not([hidden]){animation:tfade .45s ease}
+@keyframes tfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:700px){
+  .tthen{grid-template-columns:minmax(0,1fr)}
+  .tnow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tnow .po1{grid-column:1/-1;grid-row:2}.sqa{grid-column:1;grid-row:3}.sqb{grid-column:2;grid-row:3}
+  .tnow .po2{grid-column:1;grid-row:4}.tnow .po3{grid-column:2;grid-row:4}.sqc{grid-column:1;grid-row:5}.sqd{grid-column:2;grid-row:5}
+  .tnow .tdes{grid-row:6}.tnow .tqa{grid-row:7}
+}
+@media (prefers-reduced-motion:reduce){#tfig.live .tprog i{animation:none;width:60%}#tfig [data-panel]:not([hidden]){animation:none}}
+/* roles as tabs */
+.rtabs{margin-top:30px}
+.rth{font-size:15px;color:var(--muted);font-weight:700;margin:0 0 10px}
+.rtablist{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.rtablist::-webkit-scrollbar{display:none}
+.rtablist [role=tab]{flex:none;font:600 15px "Red Hat Text",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.rtablist [role=tab]:hover{border-color:var(--now)}
+.rtablist [role=tab][aria-selected=true]{background:var(--press);border-color:var(--press);color:#fff}
+.rtablist [role=tab]:focus-visible,.rpanel:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:2px}
+.rpanel .rc{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);gap:18px 28px;align-items:start;animation:tfade .35s ease}
+.rpanel .rmain{display:flex;flex-direction:column;gap:12px;min-width:0}
+.rpanel .rc:not(.skill){border:0;background:transparent;padding:6px 2px 2px}
+.rpanel .rc .mk{margin-top:0;grid-template-columns:minmax(0,1fr);gap:8px;padding:18px}
+.rpanel .rc .big{font-size:40px}
+@media(max-width:760px){.rpanel .rc{grid-template-columns:minmax(0,1fr)}.rpanel .rc .mk{grid-template-columns:auto minmax(0,1fr);padding:12px 14px}.rpanel .rc .big{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.rpanel .rc{animation:none}}
+/* review */
+.pr{border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:760px;margin-inline:auto}
+.pr .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 16px;background:var(--panel);font-weight:700}
+.pr .top span{font-weight:400;color:var(--muted);font-size:14px}
+.agent{display:flex;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.av{flex:none;width:32px;height:32px;border-radius:8px;background:var(--press);color:#fff;display:grid;place-items:center;font:700 13px "Red Hat Display",sans-serif}
+.agent p{margin:0;font-size:15px}
+.agent small{color:var(--muted);font-size:13px}
+.human{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 16px;border-top:1px solid var(--line);background:var(--panel)}
+.human label{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:44px}
+.human input{width:22px;height:22px;accent-color:var(--acc)}
+#merged{font-weight:700;color:var(--good)}
+.agent>div{flex:1;min-width:0}
+.agent .sk{display:block;font:700 13px/1.4 "Red Hat Text",sans-serif;color:var(--ink);margin-bottom:2px}
+.agent .q{font-weight:400;color:var(--muted)}
+.agent .vd{flex:none;align-self:flex-start;font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.agent .vd.c{color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.agent .vd.k{color:var(--good);border:1px solid color-mix(in srgb,var(--good) 45%,transparent)}
+.agent.ok p{color:var(--muted)}
+.checks{padding-left:1.4em;margin:12px 0 18px}
+.checks li{margin:10px 0;padding-left:4px}
+.rwait .wrow{grid-template-columns:11.5em minmax(0,1fr) 4.5em}
+.iline .sub{font-size:12.5px;color:var(--muted)}
+.iline>li.hit{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--panel2))}
+.back{position:relative;margin-top:16px;border:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);border-radius:12px;padding:10px 14px;font-size:14px;display:flex;gap:8px;align-items:center;overflow:hidden}
+.back .arr{color:var(--acc);font-weight:700;font-size:18px;line-height:1}
+.back .dotm{position:absolute;top:50%;right:12px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--acc);opacity:0}
+.back.run .dotm{animation:rmiss 1s ease-in-out forwards}
+@keyframes rmiss{0%{right:12px;opacity:1}85%{opacity:1}100%{right:calc(100% - 26px);opacity:0}}
+.know{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--panel2)}
+.know .kh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.kchips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.kchips li{font-size:13.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+.kchips li span{color:var(--muted);margin-left:4px}
+.kchips li.new{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--panel));animation:kpop .4s ease}
+@keyframes kpop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.kmsg{margin:10px 0 0;font-size:14px;color:var(--muted);min-height:1.4em}
+@media (prefers-reduced-motion:reduce){.back.run .dotm,.kchips li.new{animation:none}}
+.agent .q i{font-style:normal}
+@media(max-width:600px){.agent{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px}.agent .vd{grid-column:2;justify-self:start;margin-top:8px}.agent .q{display:block}.agent .q i{display:none}.rwait .wrow{grid-template-columns:minmax(0,1fr) auto}}
+/* cost of being wrong */
+.when{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:14px;color:var(--muted);margin-top:4px}
+.when span{text-align:center}
+.when span.on{color:var(--ink);font-weight:700}
+#wrange{width:100%}
+.costbar{height:30px;border-radius:8px;background:var(--line);position:relative;margin-top:18px;overflow:hidden}
+.costbar i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:8px;transition:width .35s}
+#wout{font:700 22px "Red Hat Display",sans-serif;margin:12px 0 2px}
+.marks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel2)}
+.card h3{margin-bottom:8px}
+.card .lbl{font-size:13px;color:var(--muted)}
+.stack{position:relative;height:120px;margin:10px 0 4px}
+.stack i{position:absolute;left:0;width:78%;height:46px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.stack i:nth-child(1){top:0;left:20%}.stack i:nth-child(2){top:12px;left:16%}.stack i:nth-child(3){top:24px;left:12%}.stack i:nth-child(4){top:36px;left:8%}.stack i:nth-child(5){top:48px;left:4%}.stack i:nth-child(6){top:60px;left:0}
+.one{border:2px solid var(--now);border-radius:10px;padding:12px;margin:10px 0 4px;display:grid;gap:8px}
+.one .pic{height:34px;border-radius:6px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--now) 25%,transparent) 0 18%,transparent 18% 20%)}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}.when{font-size:12px}}
+/* roles */
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.roles button{font:500 15px "Red Hat Text",sans-serif;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer}
+.roles button[aria-pressed=true]{background:var(--press);border-color:var(--press);color:#fff}
+.rolegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rolegrid .card p{margin:0}
+.rolegrid .card.own{border:2px solid var(--now)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chips .chip.down{color:var(--then);text-decoration:line-through}
+@media(max-width:700px){.rolegrid{grid-template-columns:minmax(0,1fr)}}
+.rolemat{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2);margin-top:22px}
+.rrow{display:grid;grid-template-columns:11em repeat(3,minmax(0,1fr))}
+.rrow>div{padding:14px 16px;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.rrow.hd>div{border-top:0;font-size:13px;color:var(--muted);background:var(--panel)}
+.rrow .who{font:700 18px/1.25 "Red Hat Display",sans-serif}
+.rrow .then{color:var(--muted)}
+.rrow .own{background:color-mix(in srgb,var(--now) 9%,var(--panel2));font-weight:500}
+.rrow.hd .own{background:color-mix(in srgb,var(--now) 14%,var(--panel));color:var(--ink);font-weight:700}
+@media(max-width:700px){.rrow{grid-template-columns:minmax(0,1fr)}.rrow.hd{display:none}.rrow>div{border-top:0;padding:4px 16px 8px}.rrow>div::before{content:attr(data-l);display:block;font-size:13px;color:var(--muted);font-weight:400}.rrow .who{padding-top:16px;border-top:1px solid var(--line)}.rrow:nth-child(2) .who{border-top:0}.rrow .who::before{content:none}.rrow .own{margin:4px 12px 14px;border-radius:8px;padding:10px 12px}}
+/* harder */
+.hard{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.hard details{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:0}
+.hard summary{cursor:pointer;list-style:none;padding:16px;font:700 17px/1.3 "Red Hat Display",sans-serif;min-height:44px;display:flex;justify-content:space-between;gap:10px}
+.hard summary::-webkit-details-marker{display:none}
+.hard summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
+.hard details[open] summary::after{content:"\2212"}
+.hard details p{padding:0 16px 16px;margin:0;font-size:16px}
+/* close */
+.srcs{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+.srcs summary{cursor:pointer;font:600 15px "Red Hat Text",sans-serif;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.srcs summary::-webkit-details-marker{display:none}
+.srcs summary::before{content:"\25B8";transition:transform .2s}
+.srcs[open] summary::before{transform:rotate(90deg)}
+.srcs summary:hover{color:var(--ink)}
+.srcs .sources{margin-top:10px}
+.sources{font-size:15px;color:var(--muted)}
+.sources li{margin-bottom:6px}
+footer{font-size:14px;color:var(--muted)}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:44em;margin:18px 0 8px}
+.st{display:inline-block;font:700 12px/1.3 "Red Hat Text",sans-serif;border-radius:999px;padding:2px 8px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px}
+.st.live{color:var(--good)}
+.st.trial{color:var(--warn)}
+.st.prop{color:#2f55c8}
+.st.q{color:var(--acc)}
+.pipe .pipehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 20px;margin-bottom:22px}
+.pipe .pipehead h3{flex:1 1 18em;margin:0}
+.pipe .seg{margin:0}
+.pctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lane{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:28px;align-items:center}
+.lane>li{position:relative;animation:pop .45s calc(var(--i) * .07s) both}
+.lane>li+li::before{content:"\2192";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px;line-height:1}
+.stg{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px 12px 11px;background:var(--panel);display:flex;flex-direction:column;gap:4px;min-height:92px}
+.stg b{font:700 15px/1.25 "Red Hat Display",sans-serif;padding-right:24px}
+.stg .who{font-size:13px;color:var(--muted);line-height:1.35}
+.stg .nt{font-size:13px;line-height:1.35}
+.stg .st{align-self:flex-start;margin-top:4px}
+.stg.ai{border:1.5px dashed color-mix(in srgb,var(--now) 70%,transparent);background:var(--panel2)}
+.aib{position:absolute;top:9px;right:9px;font:700 11px/1 "Red Hat Display",sans-serif;background:var(--press);color:#fff;border-radius:5px;padding:4px 5px}
+.stg.q{border:1.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--panel2))}
+.stg.gate{border:2px solid var(--now);background:var(--panel2)}
+.par{display:grid;gap:8px}
+.par .stg{min-height:0;padding:9px 10px}
+.grpl{font-size:13px;color:var(--muted);font-weight:700}
+.par>.st{justify-self:start}
+.pile{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.pile i{width:9px;height:9px;border-radius:50%;background:var(--acc);animation:drop .35s calc(var(--d) + .4s) both}
+.pile i:last-child{animation:drop .35s calc(var(--d) + .4s) both,beat 1.4s 3s infinite}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+@keyframes beat{50%{transform:scale(1.5)}}
+.wait{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);max-width:720px}
+.wl{margin:0 0 12px}
+.wrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:12px;align-items:center;font-size:15px;margin-bottom:8px}
+.wrow .num{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wbar{height:16px;border-radius:8px;background:var(--line);position:relative;overflow:hidden}
+.wbar i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--acc)}
+.wrow+.wrow .wbar i{background:var(--now)}
+@media(max-width:900px){.lane{grid-template-columns:minmax(0,1fr);gap:26px}.lane>li+li::before{content:"\2193";left:50%;top:-22px;transform:translateX(-50%)}.stg{min-height:0}.par{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}.par .grpl,.par>.st{grid-column:1/-1}}
+.rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:30px}
+.rc{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:20px;display:flex;flex-direction:column;gap:12px}
+.rc header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.rc header h3{font-size:19px}
+.rc .tags{display:flex;gap:6px;flex-wrap:wrap}
+.rc .shift{font:700 22px/1.18 "Red Hat Display",sans-serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.rc .from{color:var(--muted)}
+.rc dl{margin:0;display:grid;gap:2px}
+.rc dt{font-size:13px;font-weight:700;color:var(--muted);margin-top:6px}
+.rc dd{margin:0;font-size:15px;line-height:1.45}
+.rc dd .st{margin-left:4px}
+.rc .proof{margin:2px 0 0;font-size:15px;line-height:1.45}
+.rc .mk{margin-top:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--panel);border-radius:10px;padding:12px 14px}
+.rc .mk p{margin:0;font-size:14px;line-height:1.45}
+.rc .big{font:700 30px/1 "Red Hat Display",sans-serif;color:var(--acc);white-space:nowrap}
+.rc.skill{background:var(--band);border-color:var(--band);color:#fff}
+.rc.skill .from{color:#aebbe0}
+.rc.skill dt{color:#cfd8f0}
+.rc.skill .chips{margin:4px 0 0}
+.rc.skill .chip{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.rc.skill .chip.down{color:#9fb0da}
+.rc.skill .mk{background:rgba(255,255,255,.08)}
+.rc.skill .big{color:#ff6b9d}
+.rc.skill a{color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--muted);margin:18px 0 0}
+.legend .st+.st,.legend .st{margin-left:6px}
+.mreport{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--panel);max-width:640px}
+.mrh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:12px}
+.mtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px}
+.mtiles div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.mtiles .k{display:block;font-size:13px;color:var(--muted)}
+.mtiles b{font:700 24px/1.2 "Red Hat Display",sans-serif}
+.tcomp{margin-top:18px;max-width:640px}
+.tcomp .wrow{grid-template-columns:8em minmax(0,1fr) 6.5em}
+.tcomp .wrow+.wrow .wbar i{background:var(--acc)}
+.tcomp .wbar i{background:var(--now)}
+.tcomp .wbar i.rng{opacity:.3}
+@media(max-width:600px){.tcomp .wrow{grid-template-columns:6.5em minmax(0,1fr) 6em;font-size:14px}}
+.docs3{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.docs3 li{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);font-size:15px}
+.docs3 li span{color:var(--muted);font-size:13px}
+.waits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.wt{border:1.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--panel2));border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.wt b{font:700 17px/1.25 "Red Hat Display",sans-serif}
+.wt span{font-size:15px;color:var(--muted);line-height:1.45}
+.waits.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.waits.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.waits{grid-template-columns:minmax(0,1fr)}}
+.cf{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:22px;align-items:start}
+.cf-then,.cf-now{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel2)}
+.cf-then{background:var(--panel)}
+.cf h3{margin:4px 0 14px}
+.tk2{border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:14px;font-size:15px}
+.tk2 .k{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.tk2 b{display:block;margin:2px 0 6px}
+.tk2 p{margin:0 0 10px;color:var(--muted)}
+.tk2 ul{margin:4px 0 0;padding-left:18px;color:var(--muted)}
+.aftr{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:22px;font-size:15px}
+.aftr li{position:relative;border-radius:8px;padding:9px 12px;background:var(--panel2);border:1px solid var(--line)}
+.aftr li+li::before{content:"\2193";position:absolute;left:50%;top:-20px;transform:translateX(-50%);color:var(--muted)}
+.aftr li.bad{border:1.5px solid var(--acc);color:var(--acc);font-weight:700;background:color-mix(in srgb,var(--acc) 6%,var(--panel2))}
+.cf-now .seg{margin-bottom:14px}
+.lanes{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.lanes span:last-child{display:none}
+.jny{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.js{display:flex;flex-direction:column;align-items:stretch;gap:0;position:relative}
+.cu{position:relative;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel2);font-size:14px;font-weight:700;line-height:1.3;min-height:78px;box-shadow:0 2px 0 var(--line)}
+.cu i{display:block;font-style:normal;font:700 12px "Red Hat Display",sans-serif;color:var(--muted);margin-bottom:4px}
+.js+.js .cu::before{content:"\2192";position:absolute;left:-13px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:400}
+.js .pin{align-self:center;margin:0}
+.js::after{content:"";order:0}
+.js .pin{position:relative;margin:12px 0;min-height:40px;display:flex;align-items:center;justify-content:center;align-self:center;max-width:100%}
+.js .pin::before,.js .pin::after{content:"";position:absolute;left:50%;width:2px;height:12px;background:var(--line)}
+.js .pin::before{top:-13px}.js .pin::after{bottom:-13px}
+.pin{display:inline-block;font:700 12px/1.25 "Red Hat Text",sans-serif;border-radius:999px;padding:4px 9px;text-align:center;border:1px solid currentColor;background:var(--panel2)}
+.pin.ok{color:var(--good)}
+.pin.ok::first-letter{}
+.pin.unk{color:var(--warn)}
+.sy{border-radius:10px;padding:10px;font-size:14px;line-height:1.3;min-height:56px;background:var(--press);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--press) 30%,transparent)}
+.lanes-b{margin:12px 0 0}
+.lanes-b span{display:inline!important}
+.op1{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--panel)}
+.opt{font:700 18px "Red Hat Display",sans-serif}
+.op1 dl{margin:10px 0 0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;font-size:15px}
+.op1 dt{font-weight:700;color:var(--muted);font-size:13px;padding-top:2px}
+.op1 dd{margin:0}
+.op1 .pins{display:flex;flex-wrap:wrap;gap:6px}
+.outc{margin:16px 0 0;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--good) 10%,var(--panel2));color:var(--ink);font-weight:500;font-size:15px}
+@media(max-width:900px){.cf{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.lanes{display:none}.jny{grid-template-columns:minmax(0,1fr);gap:12px}.js{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"cu cu" "pin sy";align-items:center;gap:6px 10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel)}.cu{grid-area:cu;min-height:0;border:0;box-shadow:none;padding:0;background:transparent;display:flex;gap:8px;align-items:baseline}.cu i{margin:0}.sy{grid-area:sy;min-height:0;box-shadow:none;padding:8px 10px}.js .pin{grid-area:pin;margin:0;min-height:0;font-size:11.5px;padding:4px 8px}.js .pin::before,.js .pin::after{display:none}.js+.js .cu::before{content:none}.op1 dl{grid-template-columns:minmax(0,1fr);gap:2px}.op1 dd{margin-bottom:8px}}
+.aftr{gap:18px}
+.aftr li{padding:8px 12px;font-size:14px}
+.aftr li+li::before{top:-17px}
+.desk{background:var(--panel);border-radius:10px;padding:14px}
+.sheet{display:block;max-height:380px;overflow-y:auto;background:#ffffff;border:1px solid var(--line);border-radius:6px;padding:20px 22px;font-size:14.5px;line-height:1.5;box-shadow:0 1px 0 var(--line)}
+.sheet:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sh-head{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.sh-title{font:700 21px/1.2 "Red Hat Display",sans-serif}
+.sh-meta{font-size:13px;color:var(--muted)}
+.sheet h4{font:700 14px/1.3 "Red Hat Display",sans-serif;margin:16px 0 4px}
+.sheet p{margin:0}
+.sheet ul{margin:0;padding-left:18px}
+.sh-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;font-size:12px;text-align:center;color:var(--muted);margin-top:6px}
+.mini::before{content:"";position:absolute;left:10%;right:10%;top:5px;height:2px;background:var(--line)}
+.mini i{display:block;width:12px;height:12px;border-radius:50%;background:var(--press);margin:0 auto 4px;position:relative}
+.mini i.q{background:var(--warn)}
+.sh-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.sh-t th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:4px 8px 4px 0;border-bottom:1px solid var(--line)}
+.sh-t td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.sh-t .pin{white-space:nowrap}
+@media(max-width:600px){.sh-two{grid-template-columns:minmax(0,1fr);gap:0}.sheet{padding:16px}}
+.eras{display:grid;gap:12px}
+.era{display:grid;grid-template-columns:12em minmax(0,1fr);gap:8px 14px;align-items:center}
+.eh{font-size:14px;font-weight:700;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.steps button{font:700 14px/1.25 "Red Hat Text",sans-serif;text-align:left;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);color:var(--then);cursor:pointer;min-height:52px;transition:background .25s,border-color .25s,color .25s}
+.steps button.lit{color:var(--ink);border-color:var(--now);background:color-mix(in srgb,var(--now) 10%,var(--panel2))}
+.steps button.cur{border-width:2px;box-shadow:0 0 0 3px color-mix(in srgb,var(--now) 25%,transparent)}
+.era.cp .steps button.lit{color:var(--ink);border-color:var(--then);background:var(--panel)}
+.era.cp .steps button.cur{box-shadow:0 0 0 3px color-mix(in srgb,var(--then) 25%,transparent)}
+.steps button.lit{background:color-mix(in srgb,var(--now) 14%,var(--panel2))}
+.switch{display:flex;align-items:center;gap:10px;margin-left:calc(12em + 14px);font-size:13px;font-weight:700;color:var(--now)}
+.switch::before,.switch::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--now) 40%,transparent)}
+@media(max-width:700px){.era{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.switch{margin-left:0}}
+.qline{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px;align-items:stretch}
+.qline li{position:relative;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel);font:700 15px/1.25 "Red Hat Display",sans-serif;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:76px}
+.qline li+li::before{content:"\2192";position:absolute;left:-19px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:400}
+.qline .qs{background:var(--panel2)}
+.qline .qs .pin{align-self:flex-start;font-size:11.5px}
+.qline .qq{border:2px solid var(--now);background:color-mix(in srgb,var(--now) 10%,var(--panel2))}
+.qline .qbig{grid-column:span 2}
+.qline .qbig span{font:400 14px/1.4 "Red Hat Text",sans-serif;color:var(--muted)}
+.qline .qr{background:var(--press);color:#fff;border-color:var(--press)}
+@media(max-width:700px){.qline{grid-auto-flow:row;grid-auto-columns:auto;gap:22px}.qline li{min-height:0}.qline li+li::before{content:"\2193";left:50%;top:-20px;transform:translateX(-50%)}.qline .qbig{grid-column:auto}}
+.iline{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:26px;align-items:stretch}
+.iline>li{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel2);display:flex;flex-direction:column;gap:4px;min-height:92px}
+.iline>li+li::before{content:"\2192";position:absolute;left:-20px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.iline .who{font-size:12.5px;color:var(--muted);line-height:1.3;padding-right:26px}
+.iline b{font:700 15px/1.3 "Red Hat Display",sans-serif}
+.iline .dev{border:1.5px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--panel2))}
+.iline .ai{border:1.5px dashed color-mix(in srgb,var(--now) 70%,transparent)}
+.iline .out{border:2px solid var(--now)}
+.iline .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.iline .tools i{font:600 11.5px/1 "Red Hat Text",sans-serif;font-style:normal;padding:5px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--now) 45%,transparent);color:var(--ink);background:color-mix(in srgb,var(--now) 8%,var(--panel2))}
+.iline .out ul{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.45}
+.fig .tcomp{margin-top:18px}
+@media(max-width:760px){.iline{grid-auto-flow:row;grid-auto-columns:auto;gap:24px}.iline>li{min-height:0}.iline>li+li::before{content:"\2193";left:50%;top:-21px;transform:translateX(-50%)}}
+@media(max-width:600px){.tcomp .wrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l n" "b b";row-gap:6px}.tcomp .wrow>span:first-child{grid-area:l}.tcomp .wrow .wbar{grid-area:b}.tcomp .wrow .num{grid-area:n}}
+@media(prefers-reduced-motion:reduce){.lane>li,.pile i,.pile i:last-child{animation:none}#tok{transition:none}.ftok{animation:none;left:calc(87.5% + 4.5px)}.rung,.sys,.costbar i{transition:none}}
+#e2ecap:empty{display:none}
+
+/* people per initiative */
+.ppl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 34px;align-items:start}
+.pstep{display:flex;flex-direction:column;gap:5px;position:relative}
+.pstep+.pstep::before{content:"\2192";position:absolute;left:-24px;top:126px;color:var(--muted);font-size:18px}
+.pdots{height:186px;width:72px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:8px;padding-bottom:10px;border-bottom:2px solid var(--line);margin-bottom:8px}
+.pdots i{display:block;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 50% 36%,#fff 0 17%,transparent 18%),radial-gradient(ellipse 46% 34% at 50% 100%,#fff 0 96%,transparent 100%),var(--now);opacity:0;transform:translateY(-12px) scale(.6);transition:opacity .35s ease var(--d,0s),transform .4s cubic-bezier(.2,.9,.3,1.3) var(--d,0s)}
+.ppl.in .pdots i{opacity:1;transform:none}
+.pstep.pusual .pdots i{background:radial-gradient(circle at 50% 36%,#fff 0 17%,transparent 18%),radial-gradient(ellipse 46% 34% at 50% 100%,#fff 0 96%,transparent 100%),var(--then)}
+.ppl.in .pdots i.maybe{opacity:.35}
+.pstep.pnext .pdots i{background:radial-gradient(circle at 50% 36%,var(--now) 0 17%,transparent 18%),radial-gradient(ellipse 46% 34% at 50% 100%,var(--now) 0 96%,transparent 100%),var(--panel2);outline:2px dashed var(--now);outline-offset:-2px}
+.pnum{font:700 clamp(28px,3.2vw,38px)/1 "Red Hat Display",system-ui,sans-serif;color:var(--now)}
+.pstep.pusual .pnum{color:var(--then)}
+.pstep.pnext .pnum{color:var(--muted)}
+.pwho{font-weight:700;font-size:15px;line-height:1.3}
+.pwhat{font-size:14px;color:var(--muted);line-height:1.45}
+@media(max-width:700px){.ppl{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}.pstep.pusual .pdots,.pstep:nth-child(2) .pdots{height:158px}.pstep:nth-child(3) .pdots,.pstep.pnext .pdots{height:40px}.pstep+.pstep::before{display:none}.pdots{height:128px;width:60px;gap:6px}.pdots i{width:24px;height:24px}}
+@media (prefers-reduced-motion:reduce){.pdots i{transition:none}}
+/* squad of one */
+.solo{margin:16px 0 0;padding:10px 14px 11px;border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 5%,var(--panel2));border-radius:0 10px 10px 0;font-size:16.5px;line-height:1.5}
+.solo b{display:block;font:700 11.5px/1.2 "Red Hat Text",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+
+.punch{font:700 clamp(21px,2.3vw,25px)/1.35 "Red Hat Display",system-ui,sans-serif;color:var(--ink);margin:20px 0}
+.punch b{color:var(--acc)}
+
+.grad{background:linear-gradient(90deg,var(--acc) 0%,#8a1b78 45%,var(--now) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:2px}
+
+/* role tabs, reframed */
+.rc .rlead{margin:8px 0 0;font-size:16px;line-height:1.5;color:var(--ink)}
+/* squad-of-one checklist */
+.kitlist{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.kitlist label{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);cursor:pointer;transition:border-color .2s ease,background .2s ease;font-size:15.5px;line-height:1.45}
+.kitlist input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.kitbox{width:22px;height:22px;border-radius:6px;border:2px solid #b8c0d0;display:grid;place-items:center;margin-top:1px;transition:background .2s ease,border-color .2s ease}
+.kitlist input:checked + .kitbox{background:var(--now);border-color:var(--now)}
+.kitlist input:checked + .kitbox::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translate(0,-1px) rotate(45deg)}
+.kitlist label:has(input:checked){border-color:var(--now);background:color-mix(in srgb,var(--now) 5%,var(--panel2))}
+.kitlist input:focus-visible + .kitbox{outline:2px solid var(--acc);outline-offset:2px}
+.kitcount{font:700 15px/1 "Red Hat Display",system-ui,sans-serif;color:var(--muted);white-space:nowrap}
+.kitres{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--panel);font:600 17px/1.45 "Red Hat Display",system-ui,sans-serif;color:var(--ink)}
+.kitres b{color:var(--acc)}
+.kitres a{color:var(--now);font-weight:700;margin-left:4px;white-space:nowrap}
+@media(max-width:700px){.kitlist{grid-template-columns:minmax(0,1fr)}}
+#close .col h3{margin:40px 0 8px}
+#close .col h3 + p{margin-top:0}
+
+/* two ladders */
+.lads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 32px;align-items:start;margin-top:8px}
+.lad{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ladh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font:700 12.5px/1.2 "Red Hat Text",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ladcount{font:700 15px/1 "Red Hat Display",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--acc);opacity:0;transform:translateY(4px);transition:opacity .4s ease,transform .4s ease}
+.ladcount.on{opacity:1;transform:none}
+.lstair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:start}
+.lstair button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0}
+.lstair button i{display:block;margin-top:calc((4 - var(--h)) * 26px);height:calc(var(--h) * 26px + 14px);border-radius:8px 8px 4px 4px;background:var(--panel);border:1px solid var(--line);transition:background .35s ease,border-color .35s ease,transform .35s ease,box-shadow .35s ease}
+.lstair button span{font-size:13.5px;line-height:1.3;color:var(--muted);min-height:2.6em}
+.lstair button.lit i{background:var(--now);border-color:var(--now)}
+.lstair button.lit span{color:var(--ink)}
+.lstair button.cur i{box-shadow:0 0 0 3px color-mix(in srgb,var(--now) 22%,transparent);transform:translateY(-3px)}
+.lstair button.cur span{font-weight:700}
+.lstair button:focus-visible i{outline:2px solid var(--acc);outline-offset:2px}
+.ladthen{align-self:start;margin-top:72px;font:700 12px/1 "Red Hat Text",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:center;padding-bottom:44px}
+.ladthen::after{content:"\2192";display:block;font-size:20px;margin-top:4px}
+.ladmeter{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--panel)}
+.lmk{font-size:13px;font-weight:700;color:var(--muted)}
+#ladwho{font:700 17px/1.3 "Red Hat Display",system-ui,sans-serif;color:var(--now)}
+#ladtxt{margin:12px 0 0;min-height:5em}
+@media(max-width:700px){.lads{grid-template-columns:minmax(0,1fr);gap:14px}.ladthen{padding:0;margin-top:0;text-align:left}.ladthen::after{content:" \2193";display:inline;font-size:16px}.lstair button span{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.lstair button i,.ladcount{transition:none}}
+/* testing time bars, debugging zero */
+.e2etime{margin-top:14px}
+.tcomp .zero{color:var(--acc)}
+
+/* phone: tighter review panel and requirement figure */
+@media(max-width:700px){
+  .pr .agent{position:relative;padding:12px 12px 12px 14px}
+  .pr .agent>div{padding-right:74px}
+  .pr .agent .vd{position:absolute;top:11px;right:12px}
+  .pr .agent p{font-size:14.5px;line-height:1.45}
+  #hum{width:20px;height:20px;flex:none}
+  .aftr{display:flex;flex-wrap:wrap;gap:8px 20px}
+  .aftr li{font-size:13px;padding:6px 10px}
+  .aftr li+li::before{content:"\2192";left:-15px;top:50%;transform:translateY(-50%)}
+  .tk2 p{margin-bottom:6px}
+}
+
+/* testing race */
+.e2etime{position:relative}
+.e2erace{margin-top:4px;font-size:13px;padding:6px 12px}
+.e2etools{margin:0}
+#e2ebs{background:var(--now)}
+#e2ebh{background:var(--acc)}
+/* debugging scene */
+.dmq{display:grid;gap:12px;margin-top:16px;padding:16px;border-radius:12px;background:var(--panel)}
+.dmq .who{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.dmq-q p{margin:0;font:600 16.5px/1.45 "Red Hat Text",system-ui,sans-serif;color:var(--ink);min-height:1.45em}
+.dmq-code code{display:block;font:500 13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0b1f4b;color:#e8edf8;padding:10px 12px;border-radius:8px;min-height:1.55em;white-space:pre-wrap;word-break:break-word}
+.typing::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--acc);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.dmq-a{position:relative;padding-right:90px;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+.dmq-a.on{opacity:1;transform:none}
+.dmq-a p{margin:0;font:700 16.5px/1.4 "Red Hat Display",system-ui,sans-serif;color:var(--ink)}
+.dmq .stamp{position:absolute;right:4px;top:6px;font:700 13px/1 "Red Hat Display",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--good);border:2px solid var(--good);border-radius:6px;padding:6px 9px;opacity:0;transform:rotate(-8deg) scale(1.8);transition:transform .35s cubic-bezier(.2,.9,.3,1.4),opacity .2s ease}
+.dmq .stamp.on{opacity:1;transform:rotate(-8deg) scale(1)}
+.devlane{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;color:var(--muted);padding-top:10px;border-top:1px dashed var(--line)}
+.devlane .wbar{height:10px}
+.devlane .wbar i{background:var(--now)}
+.devlane .num{font-weight:700;color:var(--ink);font-size:13px;white-space:nowrap}
+.dmqplay{justify-self:start;font-size:13px;padding:6px 12px}
+.wrow.stall .wbar i{background:var(--then)}
+@media (prefers-reduced-motion:reduce){.typing::after{animation:none}.dmq-a,.dmq .stamp{transition:none}}
+.e2etools{display:flex;gap:6px;flex-wrap:wrap}
+.e2etools i{font:600 12px/1 "Red Hat Text",system-ui,sans-serif;font-style:normal;padding:6px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--now) 45%,transparent);color:var(--ink);background:color-mix(in srgb,var(--now) 8%,var(--panel2))}
+.e2etime .num,#seeing .tcomp .num{text-align:left;justify-self:start}
+@media(max-width:700px){.devlane{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.devlane>span:first-child{grid-column:1/-1}.dmq-a{padding-right:84px}}
+
+/* pull request checks */
+.ghpr{border:1px solid var(--line);border-radius:12px;background:var(--panel2);overflow:hidden}
+.ghhead{padding:14px 16px;border-bottom:1px solid var(--line)}
+.ghtitle{font:700 18px/1.3 "Red Hat Display",system-ui,sans-serif;color:var(--ink)}
+.ghnum{color:var(--muted);font-weight:500}
+.ghmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--muted)}
+.ghstate{display:inline-flex;align-items:center;font:700 12.5px/1 "Red Hat Text",system-ui,sans-serif;color:#fff;background:#1f883d;border-radius:999px;padding:6px 11px;margin-right:4px;transition:background .3s ease}
+.ghstate.merged{background:#8250df}
+.ghbr{font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#0550ae;background:#ddf4ff;border-radius:6px;padding:4px 6px}
+.ghbox{margin:14px 16px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.ghsec{padding:12px 14px}
+.ghsec+.ghsec{border-top:1px solid var(--line)}
+.ghsum,.ghrev{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center}
+.ghsum b,.ghrev b{display:block;font-size:15px;color:var(--ink)}
+.ghsum div span,.ghrev div span{display:block;font-size:13px;color:var(--muted)}
+.ghlist{list-style:none;margin:10px 0 0;padding:0;border:1px solid var(--line);border-radius:8px}
+.ghlist li{display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:9px 12px;font-size:13.5px;color:var(--ink)}
+.ghlist li+li{border-top:1px solid var(--line)}
+.ghn small{display:block;color:var(--muted);font-size:12px}
+.ghs{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.ghdet{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;color:#0969da}
+.ghdet:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ghd{grid-column:2/-1;margin:4px 0 2px;padding:8px 10px;border-radius:6px;background:var(--panel);font-size:13.5px;line-height:1.45}
+.ghi{width:18px;height:18px;border-radius:50%;display:inline-block;position:relative;box-sizing:border-box;flex:none}
+.ghi.wait{border:2px solid #c4cbd6}
+.ghi.run{border:2px solid #d4a72c;border-right-color:transparent;animation:ghspin .8s linear infinite}
+.ghi.ok{background:#1f883d}
+.ghi.ok::after{content:"";position:absolute;left:6px;top:3px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ghsum .ghi,.ghrev .ghi{width:24px;height:24px}
+.ghsum .ghi.ok::after,.ghrev .ghi.ok::after{left:8px;top:4px;width:5px;height:10px}
+@keyframes ghspin{to{transform:rotate(360deg)}}
+.ghmerge{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.ghmergebtn{all:unset;cursor:pointer;font:700 14px/1 "Red Hat Text",system-ui,sans-serif;color:#fff;background:#1f883d;border-radius:8px;padding:11px 16px;transition:background .2s ease}
+.ghmergebtn:disabled{background:#9fd8ac;cursor:not-allowed}
+.ghmergebtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#ghmerged{font-weight:700;color:#8250df}
+#ghapprove:not(:disabled){border-color:#1f883d;color:#1f883d}
+.ghrerun{margin:0 16px 16px;font-size:13px;padding:6px 12px}
+@media(max-width:700px){.ghlist li{grid-template-columns:18px minmax(0,1fr) auto}.ghs{grid-column:2;grid-row:2}.ghdet{grid-row:1/3;grid-column:3}.ghd{grid-column:1/-1}.ghsum,.ghrev{grid-template-columns:24px minmax(0,1fr)}#ghapprove{grid-column:2;justify-self:start}}
+@media (prefers-reduced-motion:reduce){.ghi.run{animation:none}}
+.ghmergebtn.done,.ghmergebtn.done:disabled{background:#8250df;cursor:default}
+@media(max-width:700px){.ghn small{display:none}.ghlist li{padding:8px 10px}}
+
+/* finale band */
+.band.finale{position:relative;border-top:0;background:radial-gradient(1100px 460px at 85% 0%,#d8e1f6 0%,transparent 70%),radial-gradient(800px 360px at 10% 30%,#f6e3ec 0%,transparent 70%),linear-gradient(180deg,#e8eef9 0%,#f4f6fb 55%,var(--bg) 100%)}
+.band.finale::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--acc),#8a1b78 45%,var(--now))}
+/* compact checklist */
+.kitlist{display:flex !important;flex-wrap:wrap;gap:10px}
+.kitlist li{flex:0 1 auto}
+.kitlist label{grid-template-columns:20px auto;gap:10px;align-items:center;padding:9px 14px 9px 12px;border-radius:999px;font-size:15px;line-height:1.2;white-space:nowrap}
+.kitlist label b{font-weight:600}
+.kitbox{width:18px;height:18px;border-radius:5px;margin-top:0}
+.kitlist input:checked + .kitbox::after{width:5px;height:9px}
+.kitres{margin-top:14px}
+@media(max-width:700px){.kitlist{gap:8px}.kitlist label{white-space:normal;font-size:14px;padding:8px 12px 8px 10px}}
+
+/* checklist: title + one line */
+.kitlist{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.kitlist label{grid-template-columns:20px minmax(0,1fr);align-items:start;gap:10px;padding:10px 14px 10px 12px;border-radius:12px;white-space:normal;line-height:1.3}
+.kitlist label b{display:block;font-weight:700;font-size:15px}
+.kitlist label small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--muted)}
+.kitbox{margin-top:1px}
+#kit .figcap{margin-top:12px}
+@media(max-width:700px){.kitlist{grid-template-columns:minmax(0,1fr);gap:8px}.kitlist label{padding:9px 12px 9px 10px}}
+
+/* what we haven't cracked: compact list */
+.cracks{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.cracks li{position:relative;padding-left:16px;font-size:15.5px;line-height:1.45;color:var(--muted)}
+.cracks li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.cracks b{color:var(--ink)}
+@media(max-width:700px){.cracks{grid-template-columns:minmax(0,1fr);gap:10px}.kitlist label small{display:none}.kitlist label{align-items:center}}
+
+/* ---- motion polish ---- */
+/* hero route: cleared stations */
+#route .rs{transition:fill .4s ease,stroke .4s ease}
+#route .rs.done{fill:var(--now);stroke:var(--now)}
+#route .rt{transition:fill .3s ease}
+#route .rt.here{fill:var(--ink);font-weight:700}
+/* tracker: one magenta marker that slides, with a short trail */
+.track li.on .dot{border-color:var(--now);background:var(--now);box-shadow:none}
+.trkmark{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent);z-index:2;opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.45,.05,.2,1),opacity .3s ease}
+.trkmark.vis{opacity:1}
+.trkmark::after{content:"";position:absolute;top:50%;right:6px;width:0;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--acc) 70%,transparent));transition:width .25s ease,opacity .45s ease;opacity:0}
+.trkmark.moving::after{width:46px;opacity:1}
+.trkmark.back::after{right:auto;left:6px;background:linear-gradient(270deg,transparent,color-mix(in srgb,var(--acc) 70%,transparent))}
+/* punch lines */
+.punch.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.punch.rv.in{opacity:1;transform:none}
+.grad.sweep{background-image:linear-gradient(90deg,var(--acc) 0%,#8a1b78 20%,var(--now) 45%,var(--now) 100%);background-size:222% 100%;background-position:100% 0;transition:background-position 1.3s cubic-bezier(.3,.6,.2,1)}
+.grad.sweep.lit{background-position:0 0}
+#cdEng,#cdHour{display:inline-block;font-variant-numeric:tabular-nums}
+#cdEng.pop{animation:cdpop .45s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes cdpop{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.trkmark,.punch.rv,.grad.sweep{transition:none}#cdEng.pop{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="wide">
+    <h1>How a team of four<br>became four teams.</h1>
+    <p class="dek">We got faster. Then the bottleneck moved. Here's how AI took a lean team from one big modernisation to four initiatives at once.</p>
+    <p class="by">By Birlla Packiasamy</p>
+    <div id="route" role="img" aria-label="A route with six stations: code, testing, debugging, review, explaining and the requirement. A magenta marker, the bottleneck, travels from one station to the next."></div>
+  </div>
+</header>
+
+<nav class="track" aria-label="Chapters">
+  <div class="trk-in">
+  <span class="trk-key">Bottleneck at</span>
+  <ol id="trkol"><span class="trkmark" id="trkmark" aria-hidden="true"></span>
+    <li data-i="1"><a href="#code"><span class="dot"></span>Code</a></li>
+    <li data-i="2"><a href="#testing"><span class="dot"></span>Testing</a></li>
+    <li data-i="3"><a href="#seeing"><span class="dot"></span>Debugging</a></li>
+    <li data-i="4"><a href="#review"><span class="dot"></span>Review</a></li>
+    <li data-i="5"><a href="#explaining"><span class="dot"></span>Explaining</a></li>
+    <li data-i="6"><a href="#requirement"><span class="dot"></span>Requirement</a></li>
+  </ol>
+  </div>
+</nav>
+
+<main>
+
+<section class="band alt" id="open" data-stop="0">
+  <div class="col">
+    <h2>AI didn't make our teams small</h2>
+    <p class="lede">It let small teams own far more.</p>
+    <p style="margin-top:22px">The platform behind the business's pricing had been retired, and everything on it had to move while it kept running. A job that size usually gets ten people: four developer pairs, a business analyst and a project manager, for one to two years.</p>
+    <p class="punch">We were four, with AI in the loop. The core migration took 11 months. Downtime: <b>zero</b>.</p>
+    <p>Then the four of us <b>stopped being one team</b>. We became <b>multiple squads</b>, each running its own initiative <b>at the same time</b>, sharing product owners, a QA and a delivery manager. One of them shipped <b>multiple integrations</b> the business needed to expand into new markets.</p>
+    <p class="punch">And that squad is <span class="grad">just one developer.</span></p>
+  </div>
+  <div class="wide fig pipe" id="pplfig">
+    <div class="pipehead"><h3>People per initiative, roughly</h3></div>
+    <div class="ppl" role="img" aria-label="People per initiative: about ten the way we would usually staff it, four on our modernisation, one or two per squad today, and one, we think, next.">
+      <div class="pstep pusual"><div class="pdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b class="pnum">~10</b><span class="pwho">How we'd usually staff it</span><span class="pwhat">Four developer pairs, a business analyst and a project manager. 12 to 24 months.</span></div>
+      <div class="pstep"><div class="pdots"><i></i><i></i><i></i><i></i></div><b class="pnum">4</b><span class="pwho">Our modernisation</span><span class="pwhat">Four engineers, with AI helping. Core migration in 11 months, zero downtime.</span></div>
+      <div class="pstep"><div class="pdots"><i></i><i class="maybe"></i></div><b class="pnum">1&ndash;2</b><span class="pwho">Our squads today</span><span class="pwhat">One or two developers per squad. Product owners, QA and delivery manager shared. Four initiatives at once.</span></div>
+      <div class="pstep pnext"><div class="pdots"><i></i></div><b class="pnum">1</b><span class="pwho">Next, we think</span><span class="pwhat">One developer per squad, with product owners, QA and a delivery manager shared across many.</span></div>
+    </div>
+    <p class="figcap">High level, not like for like: these are different pieces of work. The trend is the point, not the exact ratio.</p>
+  </div>
+  <div class="col">
+    <p>How does one developer carry a whole initiative? Not with longer hours. Every time AI sped up one part of our work, the slow part moved somewhere else.</p>
+    <p class="pull">AI doesn't remove work. It <em>relocates the constraint.</em></p>
+    <p>The skill that mattered most wasn't prompting. It was noticing where the slow part had moved. The magenta dot in the bar at the top marks it.</p>
+    <p class="hook">We followed the bottleneck, one stop at a time.</p>
+  </div>
+</section>
+
+<section class="band" id="code" data-stop="1">
+  <div class="col">
+    <div class="stop"><span class="badge">1</span><span class="stopname">First stop</span></div>
+    <h2>The code got fast</h2>
+    <p class="solo"><b>For a squad of one</b>One developer can't hand-write a whole initiative. Writing the code had to stop being the slow part.</p>
+    <p style="margin-top:18px">It started with GitHub Copilot: inline completions, then chat, then agent mode. The benefits were real. In GitHub's own controlled trial, developers using Copilot finished a coding task 55% faster.</p>
+    <p>But the real shift came with Claude Code, an agent that works across the whole codebase: it reads the code, runs the tests and fixes what breaks. Until then, each person's know-how lived in their own prompts. Now the prompts we kept retyping became shared skills (folders of instructions and scripts that Claude loads only when a task needs them) and specialist subagents. Later we packaged them into plugins that everyone gets without asking: well over a hundred skills today.</p>
+    <p class="punch">That's why a squad of one isn't really alone. It works with <span class="grad">the whole team's know-how built in.</span></p>
+  </div>
+  <div class="wide fig pipe" id="ladfig">
+    <div class="pipehead"><h3>Two ladders, climbing together</h3><button type="button" class="btn ghost" id="ladnext">Next step</button></div>
+    <div class="lads">
+      <div class="lad"><span class="ladh">The tool got smarter</span><div class="lstair"><button type="button" data-r="1" style="--h:1" aria-pressed="false"><i></i><span>Copilot: inline completions</span></button><button type="button" data-r="2" style="--h:2" aria-pressed="false"><i></i><span>Copilot chat</span></button><button type="button" data-r="3" style="--h:3" aria-pressed="false"><i></i><span>Copilot agents</span></button><button type="button" data-r="4" style="--h:4" aria-pressed="false"><i></i><span>Claude Code</span></button></div></div>
+            <div class="lad"><span class="ladh">The team got smarter <b class="ladcount" id="ladcount">100+ shared skills</b></span><div class="lstair"><button type="button" data-r="5" style="--h:1" aria-pressed="false"><i></i><span>Commands</span></button><button type="button" data-r="6" style="--h:2" aria-pressed="false"><i></i><span>Skills</span></button><button type="button" data-r="7" style="--h:3" aria-pressed="false"><i></i><span>Subagents</span></button><button type="button" data-r="8" style="--h:4" aria-pressed="false"><i></i><span>Plugins for everyone</span></button></div></div>
+    </div>
+    <div class="ladmeter"><span class="lmk">Who gets the know-how</span><b id="ladwho"></b></div>
+    <p id="ladtxt" aria-live="polite"></p>
+    <p class="figcap">Simplified to show both climbs side by side: most of the team's climb came after the move to Claude Code. An open usage dashboard let everyone see it. Tap any step.</p>
+  </div>
+  <div class="col">
+    <p>Today a feature starts with a conversation, not a keyboard. The agent asks clarifying questions, proposes two or three approaches, and writes the spec and the plan. Peers approve the plan as a documentation-only pull request before any code exists. Then the agent builds it test-first, guided by notes in each repo that tell it how that repo works. <b>The developer stopped typing the code and started directing it.</b></p>
+    <div class="cost"><b>What it cost.</b> In a squad of one, there's no teammate who also knows the code. When AI writes it and AI helps review it, even the one developer can lose track of how the system works. Keeping that understanding alive takes a deliberate human step.</div>
+    <div class="next"><p><b>Where the bottleneck went.</b> Code was suddenly fast. Testing wasn't.</p><a href="#testing">Next stop: Testing <span>&rarr;</span></a></div>
+  </div>
+</section>
+
+<section class="band alt" id="testing" data-stop="2">
+  <div class="col">
+    <div class="stop"><span class="badge">2</span><span class="stopname">Second stop</span></div>
+    <h2>Testing hit the wall</h2>
+    <p class="solo"><b>For a squad of one</b>One QA works across every squad. Nobody can test every story by hand.</p>
+    <p style="margin-top:18px">Our QAs used to be the first stop after every story. In our world, an end-to-end run is no click-through: data crosses many subsystems, every step needs context about systems the QA doesn't own and access they often have to chase, and every branch of the flow needs covering, story after story. That worked while building was the slow part. Once AI sped up development, it couldn't.</p>
+    <p class="pull">Testing was never slow because QAs were slow. It was slow because every run needed <em>context, access and a person</em> to repeat it for every branch.</p>
+    <p>We tried testing at the feature level instead. It kept QAs from drowning, but stories and batches grew, and we drifted toward a mini-waterfall. More on that later.</p>
+    <p>So we put the QA's know-how into skills. One runs the whole end-to-end test: it sets up users, creates orders, books and cancels them and generates the revenue, across every subsystem and every branch. Another checks each ticket against its acceptance criteria and posts the evidence. The context and the access now live in the skills, not in a person's head.</p>
+  </div>
+  <div class="wide fig hand pipe" id="e2efig" data-seg>
+    <div class="pipehead">
+      <h3>One end-to-end run, two ways</h3>
+      <div class="seg" role="group" aria-label="How the end-to-end test runs">
+        <button type="button" aria-pressed="true" data-show="hand">By hand</button>
+        <button type="button" aria-pressed="false" data-show="skill">With the skill</button>
+      </div>
+    </div>
+    <div class="e2e" id="e2e">
+      <div class="sys"><span class="ck"></span><b>Set up a user</b><span class="needs"><span class="chip unk">Context</span><span class="chip unk">Access</span><span class="chip unk">Every branch</span></span></div>
+      <div class="sys"><span class="ck"></span><b>Create an order</b><span class="needs"><span class="chip unk">Context</span><span class="chip unk">Access</span><span class="chip unk">Every branch</span></span></div>
+      <div class="sys"><span class="ck"></span><b>Book it</b><span class="needs"><span class="chip unk">Context</span><span class="chip unk">Access</span><span class="chip unk">Every branch</span></span></div>
+      <div class="sys"><span class="ck"></span><b>Cancel it</b><span class="needs"><span class="chip unk">Context</span><span class="chip unk">Access</span><span class="chip unk">Every branch</span></span></div>
+      <div class="sys"><span class="ck"></span><b>Generate revenue</b><span class="needs"><span class="chip unk">Context</span><span class="chip unk">Access</span><span class="chip unk">Every branch</span></span></div>
+    </div>
+    <div class="tcomp e2etime" id="e2etime">
+      <div class="wrow"><span>By hand</span><span class="wbar"><i id="e2ebh" style="width:100%"></i></span><span class="num" id="e2eh">A working day (~8h)</span></div>
+      <div class="wrow"><span>With the skill</span><span class="wbar"><i id="e2ebs" style="width:12.5%"></i></span><span class="num" id="e2es">About an hour</span></div>
+      <button type="button" class="btn ghost e2erace" id="e2erace">Race them again</button>
+    </div>
+    <div class="runrow"><button type="button" class="btn" id="e2erun">Run the skill</button><span class="tools e2etools"><i>Playwright</i><i>Real browser</i></span><span id="e2eout" aria-live="polite"></span></div>
+    <p class="figcap" id="e2ecap"></p>
+  </div>
+  <div class="col">
+    <p class="punch">A full run used to take a QA a whole day. The skill does it in <span class="grad" id="cdHour">an hour.</span></p>
+    <p>That's how one QA covers every squad: the skills do the repeating, and the QA decides what "correct" means.</p>
+    <div class="cost"><b>What it cost.</b> QAs now own the verification system too: each false pass the skill lets through becomes a new rule for it. The catch is timing. A false pass only surfaces at the phase gate, and bug authors now confirm Done themselves.</div>
+    <div class="next"><p><b>Where the bottleneck went.</b> More code reached production faster, in bigger batches, and every question about it landed on a developer.</p><a href="#seeing">Next stop: Debugging <span>&rarr;</span></a></div>
+  </div>
+</section>
+
+<section class="band" id="seeing" data-stop="3">
+  <div class="col">
+    <div class="stop"><span class="badge">3</span><span class="stopname">Third stop</span></div>
+    <h2>Debugging became the bottleneck</h2>
+    <p class="solo"><b>For a squad of one</b>If every production question lands on the only developer, the initiative stops.</p>
+    <p style="margin-top:18px">More code shipped faster, in bigger batches, so more questions came up in production. What failed? Why? For which customer? Every one landed on a developer, who had to stop and dig through the logs, sometimes for an hour, sometimes for a day. Developers had become the help desk. We weren't alone: in Stack Overflow's 2025 survey, 45% of developers said debugging AI-generated code takes longer, and in another survey 61% said they regularly handle troubleshooting that isn't their job.</p>
+    <p>The delivery manager felt it most. To know what was happening, he had to ask a developer.</p>
+  </div>
+  <div class="wide fig pipe" data-seg>
+    <div class="pipehead">
+      <h3>One production question, two ways</h3>
+      <div class="seg" role="group" aria-label="Before or now">
+        <button type="button" aria-pressed="false" data-show="ibefore">Before</button>
+        <button type="button" aria-pressed="true" data-show="inow">Now</button>
+      </div>
+    </div>
+    <div data-panel="ibefore" hidden>
+      <ol class="iline">
+        <li><span class="who">Delivery manager</span><b>Something looks wrong</b></li>
+        <li><span class="who">Delivery manager</span><b>Asks a developer</b></li>
+        <li class="dev"><span class="who">Developer</span><b>Drops their work and digs through the logs</b></li>
+        <li class="dev"><span class="who">Developer</span><b>Finds the root cause and fixes it</b></li>
+      </ol>
+      <div class="tcomp"><div class="wrow"><span>Engineers</span><span class="wbar"><i style="width:34%;background:var(--acc)"></i></span><span class="num">1, for an hour to a day</span></div><div class="wrow stall"><span>Their own work</span><span class="wbar"><i style="width:40%;background:var(--then)"></i></span><span class="num">Paused</span></div></div>
+      <p class="figcap">Every question about production went through a developer.</p>
+    </div>
+    <div data-panel="inow">
+      <ol class="iline">
+        <li><span class="who">Delivery manager</span><b>Sees failures on his own dashboard</b></li>
+        <li class="ai"><span class="aib">AI</span><span class="who">Delivery manager with AI</span><b>Asks the logs, the services and the data</b><span class="tools"><i>Grafana</i><i>Services MCP</i><i>Data MCP</i></span></li>
+        <li><span class="who">Delivery manager</span><b>Finds the root cause</b></li>
+        <li class="out"><span class="who">Then one of three</span><ul><li>Fixes it himself</li><li>Raises a pull request</li><li>Hands a developer a diagnosed issue</li></ul></li>
+      </ol>
+      <div class="dmq" id="dmq" aria-label="Illustrative example. The delivery manager asks: which users were created in the CRM today but never reached finance? The assistant writes the log query. Answer: one user, a setup issue in the sync mapping. Fixed. Meanwhile the developer keeps building.">
+        <div class="dmq-q" aria-hidden="true"><span class="who">Delivery manager asks</span><p id="dmqq"></p></div>
+        <div class="dmq-code" aria-hidden="true"><span class="who">The assistant writes the log query</span><code id="dmqc"></code></div>
+        <div class="dmq-a" id="dmqa" aria-hidden="true"><span class="who">Answer</span><p>1 user. A setup issue in the sync mapping.</p><span class="stamp" id="dmqs">Fixed</span></div>
+        <div class="devlane" aria-hidden="true"><span>Meanwhile, the developer</span><span class="wbar"><i id="devbar" style="width:100%"></i></span><span class="num" id="devnum">Still building</span></div>
+        <button type="button" class="btn ghost dmqplay" id="dmqplay">Play it again</button>
+      </div>
+      <div class="tcomp">
+        <div class="wrow"><span>Industry</span><span class="wbar"><i id="indbar" style="width:100%;background:var(--then)"></i></span><span class="num">3+ engineers</span></div>
+        <div class="wrow"><span>Ours</span><span class="wbar"><i style="width:0%"></i></span><span class="num"><b class="zero">0 engineers</b></span></div>
+      </div>
+      <p class="figcap">For a business-impacting incident, 93% of organisations pull in three or more engineers. A developer is now needed only when code has to change, and even then the diagnosis is done.</p>
+    </div>
+  </div>
+  <div class="col">
+    <p>So he got his own ways in. Grafana's AI assistant, which turns a plain-English question into a log query, to see what went wrong. MCP servers in front of our services, to ask what happened to an order. A data MCP, to see what each system really holds. Then he built his own dashboard in Claude to follow every event.</p>
+    <p>Then came the moment that convinced us. In most organisations, trouble in production means pulling in engineers: in a 2026 survey of more than 1,000 reliability and operations professionals, 93% said a business-impacting incident brings in three or more of them. Ours began the usual way. A sync between two of our systems left a user in one and missing from the other. The delivery manager traced it through the logs, the services and the data, found a setup issue and fixed it himself.</p>
+    <p class="punch">Engineers pulled in: <b id="cdEng">zero</b>. The fix came from <span class="grad">the delivery manager.</span></p>
+    <p>That's how a squad of one keeps shipping: <b>the developer stopped being the help desk.</b></p>
+    <div class="cost"><b>What it changed.</b> The delivery manager understands the system far better than he did. The catch: production logs and data now have more readers, so who can query what has to be decided on purpose.</div>
+    <div class="next"><p><b>Where the bottleneck went.</b> Agents, developers, and now even the delivery manager were raising pull requests. More code, from more people, more often. Something had to check all of it.</p><a href="#review">Next stop: Review <span>&rarr;</span></a></div>
+  </div>
+</section>
+
+<section class="band alt" id="review" data-stop="4">
+  <div class="col">
+    <div class="stop"><span class="badge">4</span><span class="stopname">Fourth stop</span></div>
+    <h2>Review became the gate</h2>
+    <p class="solo"><b>For a squad of one</b>There's no teammate at the next desk to read your pull request.</p>
+    <p style="margin-top:18px">An agent can write a change in an hour. Then it waits, sometimes for days, for a person to read it. Before AI, review kept up because code was slow to write: one engineer made a change, another read it. Now code arrives faster than anyone can read it, and every pull request lands on someone who is also trying to ship their own.</p>
+    <p>We weren't alone. Across more than 10,000 developers, Faros AI found that teams with high AI adoption merged 98% more pull requests, while the time those pull requests spent in review rose 91%.</p>
+  </div>
+  <div class="wide fig pipe" data-seg>
+    <div class="pipehead">
+      <h3>One pull request, three views</h3>
+      <div class="seg" role="group" aria-label="Before, the panel or the loop">
+        <button type="button" aria-pressed="false" data-show="rbefore">Before</button>
+        <button type="button" aria-pressed="true" data-show="rpanel">The panel</button>
+        <button type="button" aria-pressed="false" data-show="rloop">The loop</button>
+      </div>
+    </div>
+    <div data-panel="rbefore" hidden>
+      <div class="tcomp rwait">
+        <div class="wrow"><span>Agent writes it</span><span class="wbar"><i style="width:6%;background:var(--now)"></i></span><span class="num">1 hour</span></div>
+        <div class="wrow"><span>Waits for a reviewer</span><span class="wbar"><i style="width:100%;background:var(--acc)"></i></span><span class="num">Days</span></div>
+      </div>
+      <p class="figcap">Illustrative. While a change waited for a person to read it, how fast the agent wrote it didn't matter.</p>
+    </div>
+    <div data-panel="rpanel">
+      <div class="ghpr" id="ghpr">
+        <div class="ghhead">
+          <div class="ghtitle">Change retry handling for the sync <span class="ghnum">#482</span></div>
+          <div class="ghmeta"><span class="ghstate" id="ghstate">Open</span><span class="ghbr">fix/sync-retries</span> into <span class="ghbr">main</span> &middot; 3 files changed</div>
+        </div>
+        <div class="ghbox">
+          <div class="ghsec">
+            <div class="ghsum" aria-live="polite"><span class="ghi run"></span><div><b id="ghsumt">Checks are running</b><span id="ghsums">0 of 6 complete</span></div></div>
+            <ul class="ghlist" id="ghlist">
+          <li data-k="0"><span class="ghi wait"></span><span class="ghn"><b>CI</b> / Build and tests</span><span class="ghs">Queued</span><button type="button" class="ghdet" aria-expanded="false">Details</button><p class="ghd" hidden>Compiles, runs the unit and contract tests, and checks formatting.</p></li>
+          <li data-k="1" data-fix="1"><span class="ghi wait"></span><span class="ghn"><b>Agent review</b> / Documentation <small>Do the comments still match the code?</small></span><span class="ghs">Queued</span><button type="button" class="ghdet" aria-expanded="false">Details</button><p class="ghd" hidden><b>Flagged:</b> the comment says retries stop after three attempts, but the code now retries five times. <b>Fixed</b> in a follow-up commit.</p></li>
+          <li data-k="2"><span class="ghi wait"></span><span class="ghn"><b>Agent review</b> / Performance <small>Will it slow anything down?</small></span><span class="ghs">Queued</span><button type="button" class="ghdet" aria-expanded="false">Details</button><p class="ghd" hidden>Nothing to flag.</p></li>
+          <li data-k="3" data-fix="1"><span class="ghi wait"></span><span class="ghn"><b>Agent review</b> / Security and quality <small>Is it safe and well built?</small></span><span class="ghs">Queued</span><button type="button" class="ghdet" aria-expanded="false">Details</button><p class="ghd" hidden><b>Flagged:</b> this retry runs before the message is acknowledged, so a crash here could process it twice. <b>Fixed</b> in a follow-up commit.</p></li>
+          <li data-k="4" data-fix="1"><span class="ghi wait"></span><span class="ghn"><b>Agent review</b> / Cross-service impact <small>What else does it touch?</small></span><span class="ghs">Queued</span><button type="button" class="ghdet" aria-expanded="false">Details</button><p class="ghd" hidden><b>Flagged:</b> the same validation already exists in another service. Reuse it so the two can't drift apart. <b>Fixed</b> in a follow-up commit.</p></li>
+          <li data-k="5"><span class="ghi wait"></span><span class="ghn"><b>Agent review</b> / Downstream consumers <small>Who depends on it, and will they break?</small></span><span class="ghs">Queued</span><button type="button" class="ghdet" aria-expanded="false">Details</button><p class="ghd" hidden>Two services read this event. The new field is optional, so neither breaks.</p></li>
+            </ul>
+          </div>
+          <div class="ghsec ghrev" id="ghrev" aria-live="polite"><span class="ghi wait"></span><div><b id="ghrevt">Review required</b><span id="ghrevs">Waiting for the checks to finish.</span></div><button type="button" class="btn ghost" id="ghapprove" disabled>Approve</button></div>
+          <div class="ghsec ghmerge"><button type="button" class="ghmergebtn" id="ghmerge" disabled>Merge pull request</button><span id="ghmerged" aria-live="polite"></span></div>
+        </div>
+        <button type="button" class="btn ghost ghrerun" id="ghrerun">Run the checks again</button>
+      </div>
+      <p class="figcap">Illustrative pull request. Five agents check every change and a person approves anything non-trivial; trivial changes merge on their own once every check passes.</p>
+    </div>
+    <div data-panel="rloop" hidden>
+      <ol class="iline rl" id="rlsteps">
+        <li><span class="who">1 &middot; Before any code</span><b>A person approves the plan</b><span class="sub">When the change calls for it</span></li>
+        <li class="ai"><span class="aib">AI</span><span class="who">2 &middot; Before the pull request</span><b>An agent checks the code against the plan</b></li>
+        <li class="ai"><span class="aib">AI</span><span class="who">3 &middot; On the pull request</span><b>Five review skills, then a person signs</b></li>
+        <li><span class="who">4 &middot; After release</span><b>We watch the agents and the users</b></li>
+      </ol>
+      <div class="back" id="rlback"><span class="arr" aria-hidden="true">&#8634;</span>Every miss goes back into what our agents know<span class="dotm" aria-hidden="true"></span></div>
+      <div class="know">
+        <div class="kh"><b>What our agents know</b><button type="button" class="btn ghost" id="playmiss">Play a miss</button></div>
+        <ul class="kchips" id="kchips"><li>Domain knowledge</li><li>Notes about our code</li><li>Review skills <span>developers</span></li><li>Testing and verification skills <span>QA</span></li></ul>
+        <p class="kmsg" id="kmsg" aria-live="polite">Press &ldquo;Play a miss&rdquo; to see one come back.</p>
+      </div>
+      <p class="figcap">Illustrative misses. Review no longer ends at the merge: every miss, by an agent or found by a user, comes back as something the agents check next time.</p>
+    </div>
+  </div>
+  <div class="col">
+    <p>So we stopped treating review as one step at the end. We check at three points, and agents take the first look at each:</p>
+    <ol class="checks">
+      <li><b>Before any code</b>, when the change calls for it: the agent writes a plan, and a person approves it. Fixing a wrong idea in a plan takes minutes.</li>
+      <li><b>Before the pull request:</b> an agent checks the code against the approved plan.</li>
+      <li><b>On the pull request:</b> a panel of five review skills, each asking one question. Do the comments still match the code? Will it slow anything down? Is it safe and well built? What else does it touch? Who depends on it? Then a person reads what they found and signs it off. Trivial changes merge on their own once every check passes.</li>
+    </ol>
+    <p class="punch">A squad of one has no reviewer at the next desk. Now every change gets <span class="grad">five specialists, and every change that matters gets a signature.</span></p>
+    <div class="cost"><b>What it cost.</b> When five agents have already read a change, it's tempting to sign without reading it. The signature only means something if the person still reads, so it stays a deliberate step, not a formality.</div>
+    <div class="next"><p><b>Where the bottleneck went.</b> Even a plan comes too late if the idea behind it was never clear. The cheapest place to catch a wrong idea is before anyone writes a plan, and that starts with getting the idea across.</p><a href="#explaining">Next stop: Explaining <span>&rarr;</span></a></div>
+  </div>
+</section>
+
+<section class="band" id="explaining" data-stop="5">
+  <div class="col">
+    <div class="stop"><span class="badge">5</span><span class="stopname">Fifth stop</span></div>
+    <h2>Explaining outgrew the slide</h2>
+    <p class="solo"><b>For a squad of one</b>Nobody is spare to spend days on a deck. The idea has to explain itself, fast.</p>
+    <p style="margin-top:18px">An idea is only as useful as the picture it leaves in other people's heads. For years, ours was a slide deck that took days to make, and slides are bad at a flow that moves or an architecture you can click into. In 2009, the US general leading the war in Afghanistan was shown a strategy slide that looked like a bowl of spaghetti. His verdict: &ldquo;When we understand that slide, we'll have won the war.&rdquo;</p>
+  </div>
+  <div class="wide fig xfig" id="xfig">
+    <div class="xhead">
+      <h3>One idea, two ways</h3>
+      <span class="xchip" id="xchip"><b>Then</b> &middot; days to make</span>
+    </div>
+    <div class="xstage" id="xstage">
+      <div class="xslide" aria-hidden="true"><span class="xst">Order to invoice</span><span class="xfoot">Slide 7 of 23</span></div>
+      <svg class="xwires" id="xwires" aria-hidden="true"></svg>
+      <button type="button" class="xn" style="--i:0" data-d="The customer's order enters the system and becomes an event." disabled><span class="ts">Customer places an order</span><span class="tn">Order placed</span></button>
+      <button type="button" class="xn" style="--i:1" data-d="Rules run before anything moves on. A failed check never reaches finance." disabled><span class="ts">Order is checked against the rules</span><span class="tn">Checks</span></button>
+      <button type="button" class="xn" style="--i:2" data-d="The order is copied to the finance system. If finance can't be reached, the order waits in a retry queue." disabled><span class="ts">Order is synced to finance</span><span class="tn">Finance sync</span></button>
+      <button type="button" class="xn" style="--i:3" data-d="The invoice is created and sent. The flow is done." disabled><span class="ts">Invoice is created and sent</span><span class="tn">Invoice</span></button>
+      <button type="button" class="xn rq" style="--i:4" data-d="Orders wait here while finance is down, then carry on by themselves. Nothing is lost." disabled><span class="ts">If finance is down, retry later</span><span class="tn">Retry queue</span><span class="cnt" aria-hidden="true"></span></button>
+    </div>
+    <p class="xinfo" id="xinfo" aria-live="polite">Everyone in the room nods. Everyone pictures something different.</p>
+    <div class="xctl">
+      <button type="button" class="btn" id="xgo">Turn it into an explainer</button>
+      <button type="button" class="btn ghost" id="xdown" aria-pressed="false" hidden>Take finance down</button>
+    </div>
+    <p class="figcap">Illustrative flow. Then: days to make, and every reader pictured something different. Now: minutes to hours with Claude, and everyone sees the same thing.</p>
+  </div>
+  <div class="col">
+    <p>With Claude, explaining got fast, and it got real:</p>
+    <ul class="checks">
+      <li><b>Prototypes and proofs of concept.</b> Instead of describing an idea, we show it: a screen you can click, built by prompt against our real design system, so options get compared before anyone writes production code. A proof of concept goes further: a rough working version, built in hours. Both end the argument early, before a squad of one builds the wrong thing.</li>
+      <li><b>Architecture.</b> We describe the system and get a diagram that moves: click a service to see what it calls, change it with a sentence. A one-step publish skill turns any of it into a link.</li>
+    </ul>
+    <p>The decks we make again and again went the same way. The delivery manager's skill pulls epic status from Jira, and revenue, booked orders, failures and system health from Grafana, then builds the monthly or board update. Product owners have their own.</p>
+  </div>
+  <div class="wide fig" id="rfig">
+    <div class="xrh"><h3>The monthly report, by a skill</h3><button type="button" class="btn ghost" id="xrunbtn">Run the monthly-report skill</button></div>
+    <ol class="xsteps" id="xsteps"><li>Epic status from Jira</li><li>Revenue, booked orders, failures and system health from Grafana</li><li>The monthly update, built</li></ol>
+    <div class="mtiles idle" id="xtiles">
+      <div><span class="k">Epics released</span><b>4 of 6</b></div>
+      <div><span class="k">Booked orders</span><b>+8%</b></div>
+      <div><span class="k">Failed events</span><b>0.6%</b></div>
+      <div><span class="k">System health</span><b>99.9%</b></div>
+    </div>
+    <div class="tcomp">
+      <div class="wrow"><span>By hand</span><span class="wbar"><i class="rng" style="width:100%"></i><i style="width:25%"></i></span><span class="num">1 h to &frac12; day</span></div>
+      <div class="wrow"><span>With the skill</span><span class="wbar"><i style="width:6%"></i></span><span class="num">10&ndash;15 min</span></div>
+    </div>
+    <p class="figcap">Sample data. Anyone who needs a recurring deck builds a skill or an agent for it and runs it when they need it.</p>
+  </div>
+  <div class="col">
+    <p class="punch">What took up to half a day now takes <span class="grad">10 to 15 minutes.</span></p>
+    <p class="pull">Once making the deck stopped being hard, <em>knowing what you want to say</em> became the hard part.</p>
+    <div class="cost"><b>What it cost.</b> Polish can pass for rigour. A clear idea becomes a convincing explainer in an afternoon; a muddled idea becomes a beautiful, convincing muddle just as fast. The tools can't make an ambiguous call for you.</div>
+    <div class="next"><p><b>Where the bottleneck went.</b> If knowing what to say is the hard part, the hardest version of it is the requirement: deciding what to build.</p><a href="#requirement">Last stop: The requirement <span>&rarr;</span></a></div>
+  </div>
+</section>
+
+<section class="band alt" id="requirement" data-stop="6">
+  <div class="col">
+    <div class="stop"><span class="badge">6</span><span class="stopname">Last stop</span></div>
+    <h2>The bottleneck reached the beginning</h2>
+    <p class="solo"><b>For a squad of one</b>With one developer and an agent, a vague ticket doesn't get debated. It gets built.</p>
+    <p style="margin-top:18px">By now the slowest step was the very first one: knowing exactly what to build. And a vague requirement got more expensive, not less. An agent fills the gaps with assumptions, and the assumptions quietly become the spec. NASA once lost a $125 million Mars orbiter because one team worked in metric units and another in imperial. Nobody had written down which one they meant.</p>
+    <p>Here's how we answered it. A recent requirement reached one of our squads not as a page of text in Jira but as a 3D user journey: the customer's path through our system, step by step, with the systems behind each step laid out underneath. Whoever wrote it had already checked it against the code, and said plainly where they couldn't confirm something.</p>
+  </div>
+  <div class="wide fig">
+    <div class="cf">
+      <div class="cf-then">
+        <span class="lbl">Then</span>
+        <h3>A ticket you had to decode</h3>
+        <div class="tk2">
+          <span class="k">Story</span>
+          <b>Let customers change a booking date</b>
+          <p>As a customer, I want to change the date of my booking so that I don't have to cancel and rebook.</p>
+          <span class="k">Acceptance criteria</span>
+          <ul><li>Customer can pick a new date</li><li>Price is recalculated</li><li>An updated invoice is sent</li></ul>
+        </div>
+        <ol class="aftr">
+          <li>Tech lead does a high-level pass through the code</li>
+          <li>Refinement session: agree it and size it</li>
+          <li>Commit it to a sprint</li>
+          <li>Mid-sprint, an assumption breaks</li>
+          <li class="bad">Rewrite the ticket</li>
+        </ol>
+      </div>
+      <div class="cf-now" data-seg>
+        <span class="lbl">Now</span>
+        <h3>A requirement you can see, already checked</h3>
+        <div class="seg" role="group" aria-label="Format of the requirement">
+          <button type="button" aria-pressed="true" data-show="journey">3D user journey</button>
+          <button type="button" aria-pressed="false" data-show="onepager">One-pager</button>
+        </div>
+        <div data-panel="journey">
+          <div class="lanes"><span>What the customer does</span><span>What the system does</span></div>
+          <div class="jny">
+            <div class="js"><div class="cu"><i>1</i>Finds the booking</div><span class="pin ok">Checked in code</span><div class="sy">Booking lookup</div></div>
+            <div class="js"><div class="cu"><i>2</i>Picks a new date</div><span class="pin ok">Checked in code</span><div class="sy">Availability check</div></div>
+            <div class="js"><div class="cu"><i>3</i>Sees the new price</div><span class="pin ok">Checked in code</span><div class="sy">Pricing rules</div></div>
+            <div class="js"><div class="cu"><i>4</i>Confirms the change</div><span class="pin unk">Owner asked</span><div class="sy">Payment adjustment</div></div>
+            <div class="js"><div class="cu"><i>5</i>Gets a new invoice</div><span class="pin ok">Checked in code</span><div class="sy">Finance sync</div></div>
+          </div>
+          <div class="lanes lanes-b"><span>What the system does</span></div>
+        </div>
+        <div data-panel="onepager" hidden>
+          <div class="desk">
+            <article class="sheet" tabindex="0" aria-label="One-pager preview. Scroll to read the page.">
+              <header class="sh-head">
+                <b class="sh-title">Change a booking date</b>
+                <span class="sh-meta">One-pager. Drafted with Claude, edited by the product owner.</span>
+                <span class="pin ok">Checked against the code</span>
+              </header>
+              <h4>Problem</h4>
+              <p>Customers cancel and rebook just to change a date, and some never rebook.</p>
+              <div class="sh-two">
+                <div><h4>Who it's for</h4><p>Customers who need to move a booking to another day.</p></div>
+                <div><h4>Evidence</h4><p>How often a cancellation is followed by a new booking from the same customer, from product analytics.</p></div>
+              </div>
+              <h4>Hypothesis</h4>
+              <p>If customers can change the date in place, fewer bookings are lost.</p>
+              <h4>Today's journey</h4>
+              <div class="mini" aria-hidden="true"><span><i></i>Find</span><span><i></i>Pick a date</span><span><i></i>Price</span><span><i class="q"></i>Confirm</span><span><i></i>Invoice</span></div>
+              <h4>Checked in code</h4>
+              <div class="scroll"><table class="sh-t">
+                <thead><tr><th>Step</th><th>Where it lives</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Find the booking</td><td>Booking lookup</td><td><span class="pin ok">Checked</span></td></tr>
+                  <tr><td>Pick a new date</td><td>Availability check</td><td><span class="pin ok">Checked</span></td></tr>
+                  <tr><td>See the new price</td><td>Pricing rules</td><td><span class="pin ok">Checked</span></td></tr>
+                  <tr><td>Confirm the change</td><td>Payment adjustment</td><td><span class="pin unk">Owner asked</span></td></tr>
+                  <tr><td>Get a new invoice</td><td>Finance sync</td><td><span class="pin ok">Checked</span></td></tr>
+                </tbody>
+              </table></div>
+              <h4>Constraints</h4>
+              <ul><li>The price is recalculated for the new date.</li><li>Finance receives an updated invoice.</li></ul>
+              <h4>Open questions</h4>
+              <ul><li>Can a payment be adjusted after confirmation? Asked the payments owner.</li></ul>
+              <h4>Out of scope</h4>
+              <ul><li>Changing the number of people on a booking.</li></ul>
+            </article>
+          </div>
+          <p class="sample" style="margin:8px 0 0">Scroll inside the page to read it all.</p>
+        </div>
+        <p class="outc">Developers see what is changing and where. The digging and validating is already done.</p>
+      </div>
+    </div>
+    <p class="figcap">Illustrative example. The format varies; the code check doesn't.</p>
+  </div>
+  <div class="col">
+    <p>Before writing a word, our product owners point Claude at every repo in their area and ask how the thing they want to change works today. What they find goes into the requirement. So does what they couldn't find: unknowns are stated, not guessed.</p>
+    <p class="punch">The product owner checks the code first. So <span class="grad">the agent has nothing left to guess.</span></p>
+    <p>Behind it sit three short documents: a one-pager from the product owner, an approach split into slices by a developer with AI, and tickets drafted by AI and edited by a person. A ticket is ready when an agent can plan from it.</p>
+    <p class="pull">The ticket came back, <em>but as a prompt.</em></p>
+    <h3 style="margin:30px 0 14px">So, are we still agile?</h3>
+    <p>Not quite, and it isn't waterfall either. From a distance it looks like waterfall: documents in order, a check at the end of each phase. Up close it moves like agile: small squads, slices cut by outcome, Kanban, a daily catch-up. We haven't named it. If it needs a name, <b>rapids</b> fits: short drops, one after another. The industry will probably coin its own.</p>
+  </div>
+  <div class="col">
+    <div class="cost"><b>What it cost.</b> It leans heavily on knowing the business. A wrong requirement can look exactly as convincing as a right one, and a longer requirement isn't a truer one.</div>
+  </div>
+</section>
+
+<section class="band finale" id="close" data-stop="6">
+  <div class="col">
+    <h2>Next: a squad of one</h2>
+    <p style="margin-top:18px">The marker stops on the page, for now.</p>
+    <p class="pull">The scarcest thing on our team is no longer code or testing. It's <em>a clear, settled decision</em> about what to build.</p>
+    <p>Silicon Valley is betting on the first one-person billion-dollar company. Our bet is smaller, and it's already paying out: <b>one developer, one initiative, inside an enterprise</b>, with shared product owners, QA and delivery manager, and a platform doing the rest.</p>
+    <p class="punch">A squad of one is never really alone. Behind that one developer stand <span class="grad">five changed roles and seven pieces of platform.</span></p>
+    <h3>The people</h3>
+    <p>Gartner expects 80% of engineers to need new skills by 2027. Here's how each of our roles changed.</p>
+  </div>
+  <div class="wide">
+    <div class="fig rtabs" id="rtabs">
+      <h3 class="rth">Pick a role</h3>
+      <div class="rtablist" role="tablist" aria-label="Roles" id="rtablist"></div>
+      <div class="rpanel" id="rcards" role="tabpanel" tabindex="0"></div>
+    </div>
+  </div>
+  <div class="col">
+    <h3>The platform</h3>
+    <p>Skills alone won't get you there. DORA calls AI an amplifier, and Gartner warns that <em>AI-native tiny teams</em> without a strong platform amplify friction, not value. On a weak platform, a squad of one is <b>one exhausted person, firefighting alone.</b> Here's what ours stands on. Tick what you have:</p>
+  </div>
+  <div class="wide fig pipe" id="kit">
+    <div class="pipehead"><h3>What a squad of one stands on</h3><span class="kitcount" id="kitcount">0 of 7</span></div>
+    <ul class="kitlist">
+      <li><label><input type="checkbox" data-stop="code"><span class="kitbox" aria-hidden="true"></span><span><b>Golden paths</b><small>A new service is a copied template: pipeline, alerting, setup.</small></span></label></li>
+      <li><label><input type="checkbox" data-stop="code"><span class="kitbox" aria-hidden="true"></span><span><b>Shared Agent Skills</b><small>Team know-how every agent loads. 100+ and counting.</small></span></label></li>
+      <li><label><input type="checkbox" data-stop="testing"><span class="kitbox" aria-hidden="true"></span><span><b>Verification as code</b><small>Skills and Playwright test every branch, every time.</small></span></label></li>
+      <li><label><input type="checkbox" data-stop="seeing"><span class="kitbox" aria-hidden="true"></span><span><b>MCP into your systems</b><small>Logs, services and data answer plain-English questions.</small></span></label></li>
+      <li><label><input type="checkbox" data-stop="review"><span class="kitbox" aria-hidden="true"></span><span><b>Agents as PR checks</b><small>Five review agents on every pull request; anything non-trivial needs a person's sign-off.</small></span></label></li>
+      <li><label><input type="checkbox" data-stop="explaining"><span class="kitbox" aria-hidden="true"></span><span><b>An AI-readable design system</b><small>Prototypes by prompt that stay on-brand.</small></span></label></li>
+      <li><label><input type="checkbox" data-stop="requirement"><span class="kitbox" aria-hidden="true"></span><span><b>Spec-driven development</b><small>Specs an agent can plan from, checked against the code.</small></span></label></li>
+    </ul>
+    <p class="kitres" id="kitres" aria-live="polite">Tick what you already have, and we'll point to where your bottleneck probably is.</p>
+    <p class="figcap">Most of these now have open standards: MCP and Agent Skills under the Linux Foundation's Agentic AI Foundation, spec-driven development through GitHub's Spec Kit.</p>
+  </div>
+  <div class="col">
+    <h3>What we haven't cracked</h3>
+    <ul class="cracks">
+      <li><b>One person, one point of failure.</b> Overlapping owners help; they don't fix it.</li>
+      <li><b>Usage isn't value.</b> We count every token, not yet what it earned.</li>
+      <li><b>Agents that act.</b> An agent that can book can book wrong: permissions, approval and audit, designed in.</li>
+      <li><b>Feeling faster isn't proof.</b> In METR's trial, developers felt faster with AI and were 19% slower.</li>
+    </ul>
+    <p class="pull" style="margin-top:40px">Four of us did a job built for ten. Then one of us carried a whole initiative. <em>The bottleneck will move again. Where's yours?</em></p>
+    <details class="srcs">
+      <summary>Sources (20)</summary>
+    <ul class="sources">
+      <li>METR, <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity</a>, July 2025</li>
+      <li>The Register, <a href="https://www.theregister.com/2025/07/11/ai_code_tools_slow_down/">AI coding tools make developers slower but they think they're faster</a>, July 2025</li>
+      <li>Google Cloud, <a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">Announcing the 2025 DORA Report</a>, September 2025</li>
+      <li>Google, <a href="https://blog.google/technology/developers/dora-report-2025/">How are developers using AI? Inside our 2025 DORA report</a>, September 2025</li>
+      <li>Atlassian, <a href="https://www.atlassian.com/blog/bitbucket/developer-experience-report-2025">State of Developer Experience 2025</a>, and ITPro's <a href="https://www.itpro.com/software/development/atlassian-says-ai-has-created-an-unexpected-paradox-for-software-developers-theyre-saving-over-10-hours-a-week-but-theyre-still-overworked-and-losing-an-equal-amount-of-time-due-to-organizational-inefficiencies">report on it</a>, 2025</li>
+      <li>Gartner, <a href="https://gartner.com/en/newsroom/press-releases/2024-10-03-gartner-says-generative-ai-will-require-80-percent-of-engineering-workforce-to-upskill-through-2027">Generative AI will require 80% of engineering workforce to upskill through 2027</a>, October 2024</li>
+      <li>Fortune, <a href="https://fortune.com/2024/02/04/sam-altman-one-person-unicorn-silicon-valley-founder-myth/">Could AI create a one-person unicorn? Sam Altman thinks so</a>, February 2024</li>
+      <li>Google Cloud, <a href="https://cloud.google.com/blog/products/ai-machine-learning/from-adoption-to-impact-putting-the-dora-ai-capabilities-model-to-work">From adoption to impact: putting the DORA AI Capabilities Model to work</a>, December 2025</li>
+      <li>Gartner, <a href="https://www.gartner.com/en/documents/8450013">AI-Native Tiny Teams' Success Depends on Platform Engineering</a>, September 2026</li>
+      <li>Linux Foundation, <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation">Formation of the Agentic AI Foundation, with MCP, goose and AGENTS.md</a>, December 2025</li>
+      <li>Anthropic, <a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation">Donating Agent Skills to the Agentic AI Foundation</a></li>
+      <li>GitHub, <a href="https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/">Spec-driven development with AI: get started with a new open source toolkit</a>, September 2025</li>
+      <li>GitHub, <a href="https://github.blog/2024-06-12-research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/">Research: quantifying GitHub Copilot's impact on developer productivity and happiness</a></li>
+      <li>Grafana Labs, <a href="https://grafana.com/about/press/2025/10/08/grafana-labs-revolutionizes-ai-powered-observability-with-ga-of-grafana-assistant-and-introduces-assistant-investigations">General availability of Grafana Assistant</a>, October 2025</li>
+      <li>NeuBird AI, <a href="https://www.businesswire.com/news/home/20260406439955/en">2026 State of Production Reliability and AI Adoption Report</a> (survey of 1,039 SRE, DevOps and IT operations professionals), April 2026</li>
+      <li>VentureBeat, <a href="https://venturebeat.com/ai/stack-overflow-data-reveals-the-hidden-productivity-tax-of-almost-right-ai-code">Stack Overflow data reveals the hidden productivity tax of 'almost right' AI code</a>, July 2025</li>
+      <li>Lokalise, <a href="https://lokalise.com/blog/blog-the-developer-delay-report/">The Developer Delay Report</a>, December 2025</li>
+      <li>Faros AI, <a href="https://www.faros.ai/blog/ai-productivity-paradox-report-2025">The AI Productivity Paradox Report 2025</a>, July 2025</li>
+      <li>The New York Times, <a href="https://cacmb4.acm.org/news/88209-we-have-met-the-enemy-and-he-is-powerpoint/fulltext">We Have Met the Enemy and He Is PowerPoint</a>, April 2010 (via Communications of the ACM)</li>
+      <li>CNN, <a href="https://nces.ed.gov/pubs2009/metadata/exhibit1_1.asp">NASA's metric confusion caused Mars orbiter loss</a>, September 1999 (as reproduced by the US National Center for Education Statistics)</li>
+    </ul>
+    </details>
+    <footer><p>Drafted in a shared doc and published as this interactive page, the same way our team now explains its work.</p></footer>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* hero route */
+  const route = document.getElementById('route');
+  const full = ['Code', 'Testing', 'Debugging', 'Review', 'Explaining', 'Requirement'];
+  const short = ['Code', 'Testing', 'Debugging', 'Review', 'Explaining', 'Requirement'];
+  let xs = [], ry = 0, pos = reduce ? 5 : 0;
+  const drawRoute = () => {
+    const W = route.clientWidth, H = route.clientHeight;
+    const m = Math.max(34, Math.min(80, W * 0.07));
+    ry = Math.round(H * 0.44);
+    xs = full.map((_, i) => m + i * (W - 2 * m) / 5);
+    const narrow = W < 680;
+    const lab = narrow ? short : full;
+    let s = `<line class="rl" x1="${xs[0]}" y1="${ry}" x2="${xs[5]}" y2="${ry}"/>`;
+    xs.forEach((x, i) => {
+      const ly = narrow && i % 2 ? ry + 58 : ry + 36;
+      const anc = narrow && i === 0 ? 'start' : narrow && i === 5 ? 'end' : 'middle';
+      const lx = anc === 'start' ? x - 12 : anc === 'end' ? x + 12 : x;
+      s += `<circle class="rs" cx="${x}" cy="${ry}" r="9"/><text class="rt" x="${lx}" y="${ly}" text-anchor="${anc}">${lab[i]}</text>`;
+    });
+    s += `<g id="tok" style="transform:translate(${xs[pos]}px,${ry}px)"><circle class="halo" r="21"/><circle class="tk" r="12"/><text class="tl" y="-28" text-anchor="middle">bottleneck</text></g>`;
+    route.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${s}</svg>`;
+  };
+  const moveTok = (jump) => {
+    const t = document.getElementById('tok');
+    if (!t) return;
+    if (jump) { t.style.transition = 'none'; }
+    t.style.transform = `translate(${xs[pos]}px,${ry}px)`;
+    if (jump) { void t.getBoundingClientRect(); t.style.transition = ''; }
+  };
+  const paintRoute = () => {
+    const sv = route.querySelector('svg'); if (!sv) return;
+    sv.querySelectorAll('.rs').forEach((c, i) => c.classList.toggle('done', i < pos));
+    sv.querySelectorAll('.rt').forEach((t, i) => t.classList.toggle('here', i === pos));
+  };
+  const routeRO = new ResizeObserver(() => { drawRoute(); paintRoute(); });
+  routeRO.observe(route);
+  if (!reduce) {
+    let hold = 0;
+    setInterval(() => {
+      if (pos === 5 && hold < 1) { hold++; return; }
+      hold = 0;
+      const wrap = pos === 5;
+      pos = wrap ? 0 : pos + 1;
+      moveTok(wrap);
+      paintRoute();
+    }, 1700);
+  }
+
+  /* chapter tracker */
+  const items = [...document.querySelectorAll('.track li')];
+  /* people per initiative: stack the dots in, step by step */
+  (() => {
+    const box = document.querySelector('#pplfig .ppl'); if (!box) return;
+    box.querySelectorAll('.pstep').forEach((s, si) => s.querySelectorAll('i').forEach((d, di) => d.style.setProperty('--d', (si * 0.5 + di * 0.05).toFixed(2) + 's')));
+    if (reduce || !('IntersectionObserver' in window)) { box.classList.add('in'); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { box.classList.add('in'); io.disconnect(); } }), { threshold: 0.35 });
+    io.observe(box);
+  })();
+  /* chapter bar appears once the title band has scrolled away */
+  (() => {
+    const bar = document.querySelector('.track'), hero = document.querySelector('header.hero');
+    if (!bar || !hero) return;
+    new IntersectionObserver(es => es.forEach(e => bar.classList.toggle('show', !e.isIntersecting)), { threshold: 0 }).observe(hero);
+  })();
+  const mark = document.getElementById('trkmark');
+  let markX = null;
+  const moveMark = (on) => {
+    if (!mark) return;
+    if (!on) { mark.classList.remove('vis'); markX = null; return; }
+    const d = on.querySelector('.dot'), ol = document.getElementById('trkol');
+    const x = d.getBoundingClientRect().left - ol.getBoundingClientRect().left + ol.scrollLeft + d.offsetWidth / 2;
+    const y = d.getBoundingClientRect().top - ol.getBoundingClientRect().top + d.offsetHeight / 2;
+    mark.style.top = y + 'px';
+    if (markX === null || reduce) { mark.style.transition = 'none'; mark.style.transform = `translateX(${x}px)`; void mark.offsetWidth; mark.style.transition = ''; }
+    else if (Math.abs(x - markX) > 1) {
+      mark.classList.toggle('back', x < markX); mark.classList.add('moving');
+      mark.style.transform = `translateX(${x}px)`;
+      clearTimeout(mark._t); mark._t = setTimeout(() => mark.classList.remove('moving'), 650);
+    }
+    markX = x; mark.classList.add('vis');
+  };
+  addEventListener('resize', () => { markX = null; moveMark(items.find(li => li.classList.contains('on'))); });
+  const setStop = (n) => {
+    items.forEach(li => {
+      const i = Number(li.dataset.i);
+      li.classList.toggle('on', i === n);
+      li.classList.toggle('past', i < n);
+    });
+    const on = items.find(li => li.classList.contains('on')), ol = document.getElementById('trkol');
+    moveMark(on);
+    if (on && ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: on.offsetLeft - ol.clientWidth / 2 + on.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const trackIO = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting) setStop(Number(e.target.dataset.stop)); });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('section[data-stop]').forEach(s => trackIO.observe(s));
+
+  /* segmented toggles */
+  document.querySelectorAll('[data-seg]').forEach(box => {
+    const btns = [...box.querySelectorAll('.seg button')];
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      box.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== b.dataset.show; });
+      if (box.id === 'e2efig') setMode(b.dataset.show);
+    }));
+  });
+
+  /* two ladders, climbing together: each step lifts one rung on both */
+  (() => {
+    const fig = document.getElementById('ladfig'); if (!fig) return;
+    const tool = [
+      'Copilot finishes lines inside the editor.',
+      'Copilot chat answers questions about the code.',
+      'Copilot agents take on multi-step tasks.',
+      'Claude Code works across the whole codebase: it reads the code, runs the tests and fixes what breaks.'
+    ];
+    const team = [
+      'The prompts we kept retyping become commands anyone can run.',
+      'Skills: folders of instructions and scripts, covering our conventions, architecture rules and naming, loaded only when a task needs them.',
+      'Specialist subagents with a job of their own, such as reviewing a pull request or verifying a ticket.',
+      'Plugins package it all, so everyone gets the same set without asking.'
+    ];
+    const who = ['Anyone who runs the command', 'Any task that needs it', 'Every pull request and ticket', 'Everyone, automatically'];
+    const btns = [...fig.querySelectorAll('.lstair button')];
+    const cnt = document.getElementById('ladcount'), t = document.getElementById('ladtxt'), w = document.getElementById('ladwho');
+    let cur = 1, timer = null, touched = false;
+    const show = s => {
+      cur = s;
+      btns.forEach(b => { const k = +b.dataset.r, step = k > 4 ? k - 4 : k; b.classList.toggle('lit', step <= s); b.classList.toggle('cur', step === s); b.setAttribute('aria-pressed', String(step === s)); });
+      t.innerHTML = `<b>The tool:</b> ${tool[s - 1]}<br><b>The team:</b> ${team[s - 1]}`;
+      w.textContent = who[s - 1]; cnt.classList.toggle('on', s === 4);
+    };
+    const stop = () => { touched = true; clearInterval(timer); };
+    btns.forEach(b => b.addEventListener('click', () => { stop(); const k = +b.dataset.r; show(k > 4 ? k - 4 : k); }));
+    document.getElementById('ladnext').addEventListener('click', () => { stop(); show(cur % 4 + 1); });
+    show(1);
+    if (reduce) { show(4); return; }
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && !touched) { io.disconnect(); let s = 1; timer = setInterval(() => { s++; show(s); if (s >= 4) clearInterval(timer); }, 1700); }
+    }), { threshold: 0.5 });
+    io.observe(fig);
+  })();
+
+  /* end-to-end skill */
+  const e2eFig = document.getElementById('e2efig');
+  const sys = [...document.querySelectorAll('#e2e .sys')];
+  const out = document.getElementById('e2eout');
+  const cap = document.getElementById('e2ecap');
+  const runBtn = document.getElementById('e2erun');
+  let timers = [];
+  const resetRun = () => { timers.forEach(clearTimeout); timers = []; sys.forEach(s => s.classList.remove('done')); out.textContent = ''; runBtn.disabled = false; runBtn.textContent = 'Run the skill'; };
+  const setMode = (m) => {
+    e2eFig.classList.toggle('hand', m === 'hand');
+    e2eFig.classList.toggle('skill', m === 'skill');
+    resetRun();
+    cap.textContent = m === 'hand'
+      ? ''
+      : 'The skill carries the context and the access, and runs every branch, every time.';
+  };
+  /* race: one working day by hand against about an hour with the skill (8:1, sped up) */
+  const bh = document.getElementById('e2ebh'), bs = document.getElementById('e2ebs'), nh = document.getElementById('e2eh'), ns = document.getElementById('e2es');
+  let raceT = [];
+  const race = () => {
+    raceT.forEach(clearTimeout); raceT = [];
+    if (reduce) { bh.style.width = '100%'; bs.style.width = '12.5%'; nh.textContent = '8h · a whole working day'; ns.innerHTML = '&check; Done · about an hour'; return; }
+    const HOUR = 700;
+    [bh, bs].forEach(b => { b.style.transition = 'none'; b.style.width = '0%'; });
+    nh.textContent = '0h'; ns.textContent = '0h';
+    void bh.offsetWidth;
+    bh.style.transition = `width ${HOUR * 8}ms linear`; bs.style.transition = `width ${HOUR}ms linear`;
+    bh.style.width = '100%'; bs.style.width = '12.5%';
+    raceT.push(setTimeout(() => { ns.innerHTML = '&check; Done · about an hour'; }, HOUR));
+    for (let k = 1; k <= 8; k++) raceT.push(setTimeout(() => { nh.textContent = k < 8 ? k + 'h…' : '8h · a whole working day'; }, HOUR * k));
+  };
+  document.getElementById('e2erace').addEventListener('click', race);
+  if (!reduce && 'IntersectionObserver' in window) {
+    const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { rio.disconnect(); race(); } }), { threshold: 0.6 });
+    rio.observe(document.getElementById('e2etime'));
+  }
+  runBtn.addEventListener('click', () => {
+    if (runBtn.textContent === 'Run again') { resetRun(); }
+    runBtn.disabled = true;
+    const gap = reduce ? 0 : 150;
+    sys.forEach((s, i) => timers.push(setTimeout(() => s.classList.add('done'), gap * (i + 1))));
+    race();
+    timers.push(setTimeout(() => { out.textContent = 'Every branch checked end to end, in about an hour. By hand, that was a QA\'s whole day.'; runBtn.disabled = false; runBtn.textContent = 'Run again'; }, gap * (sys.length + 1)));
+  });
+
+  /* explainer: slide to explainer */
+  (() => {
+    const xf = document.getElementById('xfig'); if (!xf) return;
+    const xs = document.getElementById('xstage'), xw = document.getElementById('xwires'), xslide = xs.querySelector('.xslide');
+    const nodes = [...xs.querySelectorAll('.xn')], cnt = nodes[4].querySelector('.cnt');
+    const go = document.getElementById('xgo'), down = document.getElementById('xdown'), info = document.getElementById('xinfo'), chip = document.getElementById('xchip');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, NS = 'http://www.w3.org/2000/svg';
+    const msgSlide = 'Everyone in the room nods. Everyone pictures something different.';
+    const msgOn = 'Tap a step to see what happens there, or take finance down.';
+    let C = [], R = {}, toks = [], held = 0, isDown = false, on = false, touched = false, last = 0, spawnAt = 0, raf = 0;
+    const layout = () => {
+      const W = xs.clientWidth, phone = W < 640;
+      const sw = phone ? W : Math.min(560, W - 40), sh = phone ? 372 : Math.round(sw * 9 / 16);
+      const Hs = sh + 20, He = phone ? 372 : 280;
+      xs.style.setProperty('--hs', Hs + 'px'); xs.style.setProperty('--he', He + 'px');
+      const sx = Math.round((W - sw) / 2), sy = 10;
+      Object.assign(xslide.style, { left: sx + 'px', top: sy + 'px', width: sw + 'px', height: sh + 'px' });
+      const bx = sx + (phone ? 22 : 44), bw = sw - (phone ? 44 : 88), by = sy + (phone ? 72 : 80), bh = phone ? 52 : 38;
+      const nw = phone ? Math.round(W * 0.5) : Math.min(200, Math.round(W * 0.2)), nh = phone ? 52 : 62, rw = phone ? Math.round(W * 0.36) : nw;
+      if (phone) { const cx = Math.round(W * 0.27); C = [[cx, 40], [cx, 136], [cx, 232], [cx, 328], [Math.round(W * 0.8), 232]]; }
+      else { const cy = 70; C = [0.12, 0.375, 0.625, 0.88].map(f => [Math.round(W * f), cy]); C.push([C[2][0], He - 60]); }
+      nodes.forEach((n, i) => {
+        const w = i === 4 ? rw : nw, [cx, cy] = C[i];
+        n.style.setProperty('--sl', bx + 'px'); n.style.setProperty('--st', (by + i * bh) + 'px');
+        n.style.setProperty('--sw', bw + 'px'); n.style.setProperty('--sh', (bh - 6) + 'px');
+        n.style.setProperty('--nl', Math.round(cx - w / 2) + 'px'); n.style.setProperty('--nt', Math.round(cy - nh / 2) + 'px');
+        n.style.setProperty('--nw', w + 'px'); n.style.setProperty('--nh', nh + 'px');
+      });
+      const o = 14, h = nh / 2, seg = [];
+      if (phone) {
+        for (let i = 0; i < 3; i++) seg.push([[C[i][0], C[i][1] + h], [C[i + 1][0], C[i + 1][1] - h], '']);
+        seg.push([[C[2][0] + nw / 2, C[2][1]], [C[4][0] - rw / 2, C[4][1]], '']);
+        seg.push([[C[4][0] - rw / 2, C[4][1] + o], [C[2][0] + nw / 2, C[2][1] + o], 'dash']);
+        R = { normal: C.slice(0, 4), down: [C[0], C[1], C[2], C[4]], flush: [[C[4][0], C[4][1] + o], [C[2][0], C[2][1] + o], C[3]] };
+      } else {
+        for (let i = 0; i < 3; i++) seg.push([[C[i][0] + nw / 2, C[i][1]], [C[i + 1][0] - nw / 2, C[i + 1][1]], '']);
+        seg.push([[C[2][0], C[2][1] + h], [C[4][0], C[4][1] - h], '']);
+        seg.push([[C[4][0] + o, C[4][1] - h], [C[2][0] + o, C[2][1] + h], 'dash']);
+        R = { normal: C.slice(0, 4), down: [C[0], C[1], C[2], C[4]], flush: [[C[4][0] + o, C[4][1]], [C[2][0] + o, C[2][1]], C[3]] };
+      }
+      xw.setAttribute('viewBox', '0 0 ' + W + ' ' + He); xw.style.height = He + 'px';
+      xw.innerHTML = '<defs><marker id="xarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>' +
+        seg.map(([p, q, c]) => '<path class="e ' + c + '" d="M' + p[0] + ' ' + p[1] + 'L' + q[0] + ' ' + q[1] + '" marker-end="url(#xarr)"/>').join('') + '<g class="xtoks"></g>';
+      toks = []; held = 0; cnt.classList.remove('show');
+    };
+    const plen = r => r.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - r[i][0], p[1] - r[i][1]), 0);
+    const at = (r, d) => {
+      for (let i = 1; i < r.length; i++) {
+        const l = Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]);
+        if (d <= l) { const f = l ? d / l : 0; return [r[i - 1][0] + (r[i][0] - r[i - 1][0]) * f, r[i - 1][1] + (r[i][1] - r[i - 1][1]) * f]; }
+        d -= l;
+      }
+      return r[r.length - 1];
+    };
+    const spawn = (route, kind) => {
+      const g = xw.querySelector('.xtoks'); if (!g) return;
+      const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 6); c.setAttribute('class', 'tok');
+      c.setAttribute('cx', route[0][0]); c.setAttribute('cy', route[0][1]); g.appendChild(c);
+      toks.push({ c, route, len: plen(route), d: 0, kind });
+    };
+    const tick = t => {
+      raf = 0; if (!on) return;
+      const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+      if (t >= spawnAt) { spawn(isDown ? R.down : R.normal, isDown ? 'down' : 'ok'); spawnAt = t + 950; }
+      toks = toks.filter(k => {
+        k.d += 230 * dt;
+        if (k.d >= k.len) {
+          k.c.remove();
+          if (k.kind === 'down') { held++; cnt.textContent = held + ' waiting'; cnt.classList.add('show'); }
+          return false;
+        }
+        const p = at(k.route, k.d); k.c.setAttribute('cx', p[0]); k.c.setAttribute('cy', p[1]); return true;
+      });
+      raf = requestAnimationFrame(tick);
+    };
+    const run = () => { if (!calm && on && !raf) { last = 0; spawnAt = performance.now() + 900; raf = requestAnimationFrame(tick); } };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    const setDown = (v, quiet) => {
+      isDown = v; down.setAttribute('aria-pressed', String(v)); down.textContent = v ? 'Bring finance back' : 'Take finance down';
+      nodes[2].classList.toggle('bad', v);
+      if (calm) { cnt.textContent = 'Orders waiting'; cnt.classList.toggle('show', v); }
+      if (!quiet) info.textContent = v ? 'Finance is down. Orders wait in the retry queue instead of failing.' : 'Finance is back. The waiting orders carry on to invoicing by themselves.';
+      if (!v && held) {
+        const n = held; held = 0; cnt.classList.remove('show');
+        if (!quiet && on && !calm) for (let i = 0; i < n; i++) setTimeout(() => spawn(R.flush, 'ok'), i * 260);
+      }
+    };
+    const setOn = v => {
+      on = v; xf.classList.toggle('on', v);
+      nodes.forEach(n => { n.disabled = !v; n.classList.remove('sel'); });
+      down.hidden = !v; go.textContent = v ? 'Back to the slide' : 'Turn it into an explainer';
+      chip.innerHTML = v ? '<b>Now</b> &middot; minutes to hours, with Claude' : '<b>Then</b> &middot; days to make';
+      info.textContent = v ? msgOn : msgSlide;
+      if (!v) { setDown(false, true); stop(); toks.forEach(k => k.c.remove()); toks = []; held = 0; cnt.classList.remove('show'); }
+      else run();
+    };
+    nodes.forEach(n => n.addEventListener('click', () => { nodes.forEach(m => m.classList.toggle('sel', m === n)); info.textContent = n.dataset.d; }));
+    go.addEventListener('click', () => { touched = true; setOn(!on); });
+    down.addEventListener('click', () => setDown(!isDown));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) {
+        if (!touched && !on) setTimeout(() => { if (!touched && !on) { touched = true; setOn(true); } }, 1400);
+        else run();
+      } else stop();
+    }), { threshold: 0.5 });
+    io.observe(xs);
+    let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 150); });
+    layout();
+    /* monthly report run */
+    const rb = document.getElementById('xrunbtn'), steps = [...document.querySelectorAll('#xsteps li')], tiles = document.getElementById('xtiles');
+    rb.addEventListener('click', () => {
+      rb.disabled = true; tiles.classList.add('idle'); steps.forEach(st => { st.className = ''; });
+      const d = calm ? 0 : 700;
+      steps.forEach((st, i) => setTimeout(() => { if (i) steps[i - 1].className = 'done'; st.className = 'run'; }, i * d));
+      setTimeout(() => { steps[steps.length - 1].className = 'done'; tiles.classList.remove('idle'); rb.disabled = false; rb.textContent = 'Run it again'; }, steps.length * d + (calm ? 0 : 150));
+    });
+  })();
+
+  /* review: checks run, a person approves, then it can merge */
+  (() => {
+    const box = document.getElementById('ghpr'); if (!box) return;
+    const rows = [...box.querySelectorAll('#ghlist li')];
+    const sumI = box.querySelector('.ghsum .ghi'), sumT = document.getElementById('ghsumt'), sumS = document.getElementById('ghsums');
+    const revI = document.querySelector('#ghrev .ghi'), revT = document.getElementById('ghrevt'), revS = document.getElementById('ghrevs');
+    const appr = document.getElementById('ghapprove'), mrg = document.getElementById('ghmerge'), mrgd = document.getElementById('ghmerged'), state = document.getElementById('ghstate');
+    let T = [], ran = false;
+    const setI = (el, c) => { el.className = 'ghi ' + c; };
+    const reset = () => {
+      T.forEach(clearTimeout); T = [];
+      rows.forEach(r => { setI(r.querySelector('.ghi'), 'wait'); r.querySelector('.ghs').textContent = 'Queued'; });
+      setI(sumI, 'run'); sumT.textContent = 'Checks are running'; sumS.textContent = '0 of ' + rows.length + ' complete';
+      setI(revI, 'wait'); revT.textContent = 'Review required'; revS.textContent = 'Waiting for the checks to finish.'; appr.disabled = true; appr.textContent = 'Approve';
+      mrg.disabled = true; mrg.classList.remove('done'); mrg.textContent = 'Merge pull request'; mrgd.textContent = ''; state.textContent = 'Open'; state.className = 'ghstate';
+    };
+    const finish = r => { setI(r.querySelector('.ghi'), 'ok'); r.querySelector('.ghs').textContent = r.dataset.k === '0' ? 'Successful' : (r.dataset.fix ? 'Passed · 1 issue fixed' : 'Passed'); };
+    const allDone = () => { setI(sumI, 'ok'); sumT.textContent = 'All checks have passed'; sumS.textContent = rows.length + ' successful checks'; revS.textContent = 'At least one approving review from a person is required to merge.'; appr.disabled = false; };
+    const run = () => {
+      reset(); ran = true;
+      if (reduce) { rows.forEach(finish); allDone(); return; }
+      let t = 300;
+      rows.forEach((r, i) => {
+        T.push(setTimeout(() => { setI(r.querySelector('.ghi'), 'run'); r.querySelector('.ghs').textContent = 'In progress…'; }, t));
+        t += i === 0 ? 1000 : 650;
+        T.push(setTimeout(() => { finish(r); sumS.textContent = (i + 1) + ' of ' + rows.length + ' complete'; }, t));
+      });
+      T.push(setTimeout(allDone, t + 250));
+    };
+    appr.addEventListener('click', () => { appr.disabled = true; appr.textContent = 'Approved'; setI(revI, 'ok'); revT.textContent = 'Approved by a person'; revS.textContent = "They read what the agents found and know why it's right."; mrg.disabled = false; });
+    mrg.addEventListener('click', () => { mrg.disabled = true; mrg.classList.add('done'); mrg.textContent = 'Merged'; state.textContent = 'Merged'; state.className = 'ghstate merged'; mrgd.textContent = 'Merged: five specialists, one signature.'; });
+    box.querySelectorAll('.ghdet').forEach(b => b.addEventListener('click', () => { const d = b.nextElementSibling, open = d.hidden; d.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Hide' : 'Details'; }));
+    document.getElementById('ghrerun').addEventListener('click', run);
+    reset();
+    box.closest('.fig').querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { if (b.dataset.show === 'rpanel' && !ran) setTimeout(run, 60); }));
+    if (reduce || !('IntersectionObserver' in window)) { run(); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !ran && !box.closest('[hidden]')) { io.disconnect(); run(); } }), { threshold: 0.35 });
+    io.observe(box);
+  })();
+  /* review loop: play a miss */
+  const misses = [
+    { at: 2, found: 'A person spots something the panel missed: a timeout that doesn\'t match the other services.', rule: 'Review skill: timeouts match the shared setting', after: 'The review skill checks for it on every pull request now.' },
+    { at: 3, found: 'After release, a bug turns up in a ticket the verification skill had passed.', rule: 'Verification skill: a rule for that case', after: 'That false pass becomes a new rule, so the skill won\'t pass it again.' },
+    { at: 3, found: 'Simulated customer journeys show users dropping out at the same step.', rule: 'Journey check: that step', after: 'It goes on the next fix list, with a check so it stays fixed.' }
+  ];
+  let mi = 0;
+  const pm = document.getElementById('playmiss'), kmsg = document.getElementById('kmsg'), kchips = document.getElementById('kchips');
+  const rlSteps = [...document.querySelectorAll('#rlsteps > li')], rlBack = document.getElementById('rlback');
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  pm.addEventListener('click', () => {
+    if (mi >= misses.length) {
+      kchips.querySelectorAll('li.new').forEach(li => li.remove());
+      mi = 0;
+    }
+    const m = misses[mi++];
+    pm.disabled = true;
+    rlSteps.forEach((li, k) => li.classList.toggle('hit', k === m.at));
+    kmsg.textContent = 'Miss found: ' + m.found;
+    setTimeout(() => {
+      rlBack.classList.remove('run'); void rlBack.offsetWidth; rlBack.classList.add('run');
+      setTimeout(() => {
+        const li = document.createElement('li'); li.className = 'new'; li.textContent = m.rule; kchips.appendChild(li);
+        kmsg.textContent = m.after;
+        rlSteps.forEach(li2 => li2.classList.remove('hit'));
+        pm.textContent = mi >= misses.length ? 'Start again' : 'Play another miss';
+        pm.disabled = false;
+      }, calm ? 0 : 1050);
+    }, calm ? 0 : 900);
+  });
+
+  /* role cards */
+  const cards = [
+    { r: 'Developer', from: 'From writing code', to: 'to approving plans.',
+      lead: 'Now the agent writes the code, and the developer owns everything around it.',
+      proof: 'Every design is approved, section by section, before a single line exists. Our runbook calls it the most important human checkpoint.',
+      skills: ['Specs precise enough to build from', 'Reviewing plans', 'Judgement over AI output', 'Turning know-how into skills'],
+      big: '16%', mk: 'of a developer\'s time ever went on writing code. The job was always the rest.',
+      src: '<a href="https://www.atlassian.com/blog/bitbucket/developer-experience-report-2025">Atlassian, 2025</a>' },
+    { r: 'Quality analyst', from: 'From checking every ticket', to: 'to designing how everything gets checked.',
+      lead: 'The skill does the repeating. The QA decides what "correct" means, and every false pass the skill lets through becomes a new rule.',
+      proof: 'One QA now covers every squad.',
+      skills: ['Test architecture', 'Defining what "correct" means', 'Exploratory testing', 'Turning misses into rules'],
+      big: '1 hour', mk: 'for a full end-to-end run that took a QA a whole day by hand.' },
+    { r: 'Product owner', from: 'From writing the spec', to: 'to proving the problem.',
+      lead: 'A one-pager with evidence, a testable hypothesis and hard constraints, checked against the code before a word reaches engineering.',
+      proof: 'To scope a small change, a product owner had AI trace the code path first. The trace showed only one front-end field was missing.',
+      skills: ['Framing with evidence', 'Reading AI code traces', 'Prototyping', 'Simulated customer journeys'],
+      big: '100', mk: 'simulated customer journeys, run in about two hours.' },
+    { r: 'Designer', from: 'From handing over pictures', to: 'to handing over working prototypes.',
+      lead: 'Owns the design system every person and every agent builds with, described in plain language so AI-built screens stay on-brand.',
+      proof: 'Three versions of one control were prototyped side by side, and the team picked by counting clicks.',
+      skills: ['Working prototypes', 'A design system AI can read', 'Deciding with evidence'],
+      big: '2 clicks', mk: 'for the winning prototype, against 3 and 4 for the others.' },
+    { r: 'Delivery manager', from: 'From asking developers what broke', to: 'to fixing it himself.',
+      lead: 'First responder in production, and the flow across squads: Kanban, forecasts from throughput and a daily catch-up instead of sprint planning.',
+      proof: 'A sync issue left a user in one system and missing from the other. He traced it, found a setup issue and fixed it himself.',
+      skills: ['Asking logs and data the right questions', 'Building his own dashboards and report skills', 'Forecasting from throughput', 'Spotting where the bottleneck moved'],
+      big: '0', mk: 'engineers pulled in.' }
+  ];
+  const cardHTML = c => `<article class="rc">
+    <div class="rmain">
+      <header><h3>${c.r}</h3></header>
+      <p class="shift"><span class="from">${c.from}</span> ${c.to}</p>
+      <p class="rlead">${c.lead}</p>
+      <p class="proof"><b>Inside our team.</b> ${c.proof}</p>
+      <dl><dt>Skills that matter now</dt><dd><div class="chips">${c.skills.map(x => `<span class="chip">${x}</span>`).join('')}</div></dd></dl>
+    </div>
+    <div class="mk"><span class="big">${c.big}</span><p>${c.mk}${c.src ? ' ' + c.src : ''}</p></div>
+  </article>`;
+  const tl = document.getElementById('rtablist'), rp = document.getElementById('rcards');
+  tl.innerHTML = cards.map((c, i) => `<button type="button" role="tab" id="rtab${i}" aria-controls="rcards" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${c.r}</button>`).join('');
+  const tabs = [...tl.querySelectorAll('[role=tab]')];
+  const pick = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+    rp.setAttribute('aria-labelledby', 'rtab' + i);
+    rp.innerHTML = cardHTML(cards[i]);
+    if (focus) { tabs[i].focus(); }
+    tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', e => {
+      const n = tabs.length;
+      if (e.key === 'ArrowRight') { e.preventDefault(); pick((i + 1) % n, true); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); pick((i - 1 + n) % n, true); }
+      else if (e.key === 'Home') { e.preventDefault(); pick(0, true); }
+      else if (e.key === 'End') { e.preventDefault(); pick(n - 1, true); }
+    });
+  });
+  rp.innerHTML = cardHTML(cards[0]); rp.setAttribute('aria-labelledby', 'rtab0');
+
+  /* squad-of-one checklist */
+  (() => {
+    const box = document.getElementById('kit'); if (!box) return;
+    const order = ['code', 'testing', 'seeing', 'review', 'explaining', 'requirement'];
+    const name = { code: 'Code', testing: 'Testing', seeing: 'Debugging', review: 'Review', explaining: 'Explaining', requirement: 'Requirement' };
+    const ins = [...box.querySelectorAll('input[type=checkbox]')], res = document.getElementById('kitres'), cnt = document.getElementById('kitcount');
+    const upd = () => {
+      const on = ins.filter(i => i.checked).length, n = ins.length;
+      cnt.textContent = on + ' of ' + n;
+      if (!on) { res.textContent = 'Tick what you already have, and we\'ll point to where your bottleneck probably is.'; return; }
+      if (on === n) { res.innerHTML = 'All seven. <b>Your bottleneck has moved somewhere we haven\'t been yet.</b> Tell us where.'; return; }
+      const miss = ins.filter(i => !i.checked).map(i => i.dataset.stop).sort((a, b) => order.indexOf(a) - order.indexOf(b))[0];
+      res.innerHTML = `You have ${on} of ${n}. Your bottleneck is probably at <b>${name[miss]}</b>. <a href="#${miss}">See how we moved ours &rarr;</a>`;
+    };
+    ins.forEach(i => i.addEventListener('change', upd));
+  })();
+
+  /* debugging: the question becomes a query */
+  (() => {
+    const box = document.getElementById('dmq'); if (!box) return;
+    const fig = box.closest('.fig');
+    const Q = 'Which users were created in the CRM today but never reached finance?';
+    const C = '{service="crm-sync"} |= "user created" != "finance ack"';
+    const q = document.getElementById('dmqq'), c = document.getElementById('dmqc'), a = document.getElementById('dmqa'), st = document.getElementById('dmqs');
+    const dev = document.getElementById('devbar'), devn = document.getElementById('devnum'), ind = document.getElementById('indbar');
+    let T = [];
+    const done = () => { q.textContent = Q; c.textContent = C; q.classList.remove('typing'); c.classList.remove('typing'); a.classList.add('on'); st.classList.add('on'); dev.style.transition = 'none'; dev.style.width = '100%'; devn.innerHTML = '&check; Still building'; ind.style.width = '100%'; };
+    const type = (el, s, ms, t0) => { el.textContent = ''; T.push(setTimeout(() => el.classList.add('typing'), t0)); [...s].forEach((ch, i) => T.push(setTimeout(() => { el.textContent += ch; }, t0 + i * ms))); T.push(setTimeout(() => el.classList.remove('typing'), t0 + s.length * ms + 250)); return t0 + s.length * ms + 300; };
+    const play = () => {
+      T.forEach(clearTimeout); T = [];
+      if (reduce) { done(); return; }
+      a.classList.remove('on'); st.classList.remove('on'); q.textContent = ''; c.textContent = '';
+      ind.style.transition = 'none'; ind.style.width = '0%'; dev.style.transition = 'none'; dev.style.width = '0%'; devn.textContent = 'Building…';
+      void dev.offsetWidth;
+      let t = type(q, Q, 28, 200);
+      t = type(c, C, 22, t + 200);
+      dev.style.transition = `width ${t + 1400}ms linear`; dev.style.width = '100%';
+      T.push(setTimeout(() => a.classList.add('on'), t + 150));
+      T.push(setTimeout(() => st.classList.add('on'), t + 650));
+      T.push(setTimeout(() => { ind.style.transition = 'width .9s ease'; ind.style.width = '100%'; }, t + 1000));
+      T.push(setTimeout(() => { devn.innerHTML = '&check; Still building'; }, t + 1400));
+    };
+    document.getElementById('dmqplay').addEventListener('click', play);
+    fig.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { if (b.dataset.show === 'inow') setTimeout(play, 50); }));
+    done();
+    if (!reduce && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !box.closest('[hidden]')) { io.disconnect(); play(); } }), { threshold: 0.5 });
+      io.observe(box);
+    }
+  })();
+
+  /* punch lines: fade up, gradient sweeps in; two countdowns */
+  (() => {
+    const punches = [...document.querySelectorAll('.punch')];
+    const grads = [...document.querySelectorAll('.punch .grad')];
+    const eng = document.getElementById('cdEng'), hour = document.getElementById('cdHour');
+    if (reduce || !('IntersectionObserver' in window)) { grads.forEach(g => g.classList.add('lit')); return; }
+    punches.forEach(p => p.classList.add('rv'));
+    grads.forEach(g => g.classList.add('sweep'));
+    const seq = (el, steps, ms, end) => { steps.forEach((s, i) => setTimeout(() => { el.textContent = s; }, i * ms)); setTimeout(() => { el.textContent = end; el.classList.add('pop'); }, steps.length * ms); };
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const p = e.target; io.unobserve(p);
+      p.classList.add('in');
+      const g = p.querySelector('.grad'); if (g) setTimeout(() => g.classList.add('lit'), 250);
+      if (p.contains(eng)) seq(eng, ['3', '2', '1'], 420, 'zero');
+      if (p.contains(hour)) { const hrs = ['8 hours.', '7 hours.', '6 hours.', '5 hours.', '4 hours.', '3 hours.', '2 hours.']; seq(hour, hrs, 170, 'an hour.'); }
+    }), { threshold: 0.6 });
+    punches.forEach(p => io.observe(p));
+  })();
+
+}
+</script>
+</body>
+</html>
