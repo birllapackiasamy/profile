@@ -15,12 +15,12 @@
   <div class="sections">
     <section id="presentations" hidden>
       <h2 class="section-title">Presentations</h2>
-      <div class="grid"></div>
+      <div class="list"></div>
     </section>
 
     <section id="articles" hidden>
       <h2 class="section-title">Articles</h2>
-      <div class="grid"></div>
+      <div class="list"></div>
     </section>
 
     <p class="empty" hidden>Nothing published yet.</p>
@@ -31,9 +31,9 @@
   </footer>
 
   <script>
-    function card(item) {
+    function row(item) {
       const el = document.createElement("a");
-      el.className = "card";
+      el.className = "item";
       el.href = item.href;
       if (item.kind === "presentation") {
         el.target = "_blank";
@@ -51,14 +51,18 @@
         el.append(blurb);
       }
 
+      const meta = document.createElement("div");
+      meta.className = "meta";
       const date = document.createElement("time");
       date.dateTime = item.date;
-      date.textContent = new Date(item.date).toLocaleDateString(undefined, {
+      date.textContent = new Date(item.date).toLocaleDateString("en-GB", {
         year: "numeric",
         month: "long",
         day: "numeric",
+        timeZone: "UTC",
       });
-      el.append(date);
+      meta.append(date);
+      el.append(meta);
       return el;
     }
 
@@ -75,7 +79,7 @@
         const section = document.getElementById(kind + "s");
         const matching = items.filter((i) => i.kind === kind);
         if (matching.length === 0) continue;
-        section.querySelector(".grid").append(...matching.map(card));
+        section.querySelector(".list").append(...matching.map(row));
         section.hidden = false;
       }
     }
