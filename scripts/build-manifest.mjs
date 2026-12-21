@@ -1,46 +1,73 @@
 #!/usr/bin/env node
-// Scans /presentations for .html files and writes manifest.json
-// used by index.html to render the list. No dependencies.
+// Scans /presentations and /articles for .html files and writes manifest.json
+// used by index.html to render the lists. No dependencies.
+//
+// Optional per-page metadata (in the page's <head>):
+//   <meta name="date" content="YYYY-MM-DD">   real publish date (else file mtime)
+//   <meta name="description" content="...">   short summary shown on the card
 
-import { readdirSync, statSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, statSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
-const PRESENTATIONS_DIR = join(ROOT, "presentations");
 const MANIFEST_PATH = join(ROOT, "manifest.json");
+
+const SECTIONS = [
+  { kind: "presentation", dir: "presentations" },
+  { kind: "article", dir: "articles" },
+];
 
 function extractTitle(html, fallback) {
   const match = html.match(/<title>([^<]*)<\/title>/i);
-  const title = match?.[1]?.trim();
-  return title || fallback;
+  return match?.[1]?.trim() || fallback;
+}
+
+function extractMeta(html, name) {
+  const tag = html.match(new RegExp(`<meta\\s+[^>]*name=["']${name}["'][^>]*>`, "i"))?.[0];
+  return tag?.match(/content=["']([^"']*)["']/i)?.[1]?.trim() || null;
+}
+
+function decodeEntities(text) {
+  return text
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
+function readEntries({ kind, dir }) {
+  const fullDir = join(ROOT, dir);
+  if (!existsSync(fullDir)) return [];
+
+  return readdirSync(fullDir)
+    .filter((f) => f.endsWith(".html"))
+    .map((file) => {
+      const fullPath = join(fullDir, file);
+      const html = readFileSync(fullPath, "utf8");
+      const metaDate = extractMeta(html, "date");
+      const parsed = metaDate ? new Date(metaDate) : null;
+      const date = parsed && !Number.isNaN(parsed.getTime()) ? parsed : statSync(fullPath).mtime;
+      const description = extractMeta(html, "description");
+      return {
+        kind,
+        file,
+        href: `${dir}/${file}`,
+        title: decodeEntities(extractTitle(html, file.replace(/\.html$/, ""))),
+        description: description ? decodeEntities(description) : null,
+        date: date.toISOString(),
+      };
+    });
 }
 
 function build() {
-  let files = [];
-  try {
-    files = readdirSync(PRESENTATIONS_DIR).filter((f) => f.endsWith(".html"));
-  } catch {
-    writeFileSync(MANIFEST_PATH, "[]\n");
-    console.log("No presentations/ directory found, wrote empty manifest.");
-    return;
-  }
-
-  const entries = files.map((file) => {
-    const fullPath = join(PRESENTATIONS_DIR, file);
-    const html = readFileSync(fullPath, "utf8");
-    const stat = statSync(fullPath);
-    return {
-      file,
-      title: extractTitle(html, file.replace(/\.html$/, "")),
-      date: stat.mtime.toISOString(),
-    };
-  });
-
+  const entries = SECTIONS.flatMap(readEntries);
   entries.sort((a, b) => new Date(b.date) - new Date(a.date));
 
   writeFileSync(MANIFEST_PATH, JSON.stringify(entries, null, 2) + "\n");
-  console.log(`Wrote manifest.json with ${entries.length} presentation(s).`);
+  const counts = SECTIONS.map((s) => `${entries.filter((e) => e.kind === s.kind).length} ${s.kind}(s)`);
+  console.log(`Wrote manifest.json: ${counts.join(", ")}.`);
 }
 
 build();

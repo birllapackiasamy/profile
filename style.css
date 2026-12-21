@@ -46,17 +46,27 @@ header h1 {
   margin: 0;
 }
 
-.grid {
+.sections {
   flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem 1.5rem;
+}
+
+.section-title {
+  margin: 1.5rem 0 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  align-content: start;
   align-items: start;
   gap: 1rem;
-  padding: 1.5rem;
-  max-width: 1100px;
-  width: 100%;
-  margin: 0 auto;
 }
 
 .card {
@@ -77,9 +87,20 @@ header h1 {
   border-color: var(--accent);
 }
 
-.card h2 {
+.card h3 {
   margin: 0;
   font-size: 1.1rem;
+}
+
+.card .blurb {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .card time {
@@ -91,6 +112,81 @@ header h1 {
   color: var(--muted);
   text-align: center;
   grid-column: 1 / -1;
+}
+
+/* Article pages */
+main.article {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+main.article h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin: 1rem 0 0.5rem;
+}
+
+main.article h2 {
+  font-size: 1.4rem;
+  margin: 2.25rem 0 0.5rem;
+}
+
+main.article h3 {
+  font-size: 1.15rem;
+  margin: 1.75rem 0 0.25rem;
+}
+
+main.article a {
+  color: var(--accent);
+}
+
+main.article .back {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+main.article .back a {
+  text-decoration: none;
+}
+
+main.article .meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 2rem;
+}
+
+main.article figure {
+  margin: 1.75rem 0;
+  text-align: center;
+}
+
+main.article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+main.article figcaption {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+main.article blockquote {
+  margin: 1.25rem 0;
+  padding: 0.25rem 1rem;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+main.article hr {
+  border: 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.3);
+  margin: 2.5rem 0 1rem;
 }
 
 footer {
