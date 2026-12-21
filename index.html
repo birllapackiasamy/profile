@@ -3,85 +3,108 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Presentations &amp; Articles</title>
+<title>Birlla Packiasamy — Presentations &amp; Articles</title>
+<meta name="description" content="Talks and writing on software, teams and AI by Birlla Packiasamy." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Birlla Packiasamy — Presentations &amp; Articles" />
+<meta property="og:description" content="Talks and writing on software, teams and AI." />
 <link rel="stylesheet" href="style.css" />
+<script src="site.js"></script>
 </head>
 <body>
-  <header>
-    <h1>Presentations &amp; Articles</h1>
-    <p class="subtitle">Talks and writing on software, teams and AI.</p>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="brand-mark">B</span><span class="brand-name">Birlla Packiasamy</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="./">Home</a>
+        <a href="#presentations">Presentations</a>
+        <a href="#articles">Articles</a>
+      </nav>
+    </div>
   </header>
 
-  <div class="sections">
-    <section id="presentations" hidden>
-      <h2 class="section-title">Presentations</h2>
-      <div class="list"></div>
+  <section class="hero home-hero">
+    <div class="wrap">
+      <p class="eyebrow">Birlla Packiasamy</p>
+      <h1>Software, teams and AI.</h1>
+      <p class="lead">Talks and writing on how teams build software, and how AI is changing the way we do it.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#presentations">Browse presentations</a>
+        <a class="btn btn-ghost" href="#articles">Read articles</a>
+      </div>
+      <ul class="stats" id="stats" hidden></ul>
+    </div>
+  </section>
+
+  <div class="wrap sections">
+    <section class="section" id="presentations" hidden>
+      <div class="section-head">
+        <h2>Presentations</h2>
+        <p>Slide decks, best viewed full screen.</p>
+      </div>
+      <div class="grid"></div>
     </section>
 
-    <section id="articles" hidden>
-      <h2 class="section-title">Articles</h2>
-      <div class="list"></div>
+    <section class="section" id="articles" hidden>
+      <div class="section-head">
+        <h2>Articles</h2>
+        <p>Longer reads, also on Medium.</p>
+      </div>
+      <div class="grid"></div>
     </section>
 
     <p class="empty" hidden>Nothing published yet.</p>
   </div>
 
-  <footer>
-    <p>birlla.com</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="brand-mark">B</span><span>Birlla Packiasamy</span></a>
+      <nav aria-label="Footer">
+        <a href="#presentations">Presentations</a>
+        <a href="#articles">Articles</a>
+        <a href="https://medium.com/@birlla" rel="noopener">Medium</a>
+      </nav>
+      <small>&copy; <span id="year"></span> Birlla Packiasamy</small>
+    </div>
   </footer>
 
   <script>
-    function row(item) {
-      const el = document.createElement("a");
-      el.className = "item";
-      el.href = item.href;
-      if (item.kind === "presentation") {
-        el.target = "_blank";
-        el.rel = "noopener";
-      }
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-      const title = document.createElement("h3");
-      title.textContent = item.title;
-      el.append(title);
-
-      if (item.description) {
-        const blurb = document.createElement("p");
-        blurb.className = "blurb";
-        blurb.textContent = item.description;
-        el.append(blurb);
-      }
-
-      const meta = document.createElement("div");
-      meta.className = "meta";
-      const date = document.createElement("time");
-      date.dateTime = item.date;
-      date.textContent = new Date(item.date).toLocaleDateString("en-GB", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        timeZone: "UTC",
-      });
-      meta.append(date);
-      el.append(meta);
-      return el;
+    function stat(value, label) {
+      const li = document.createElement("li");
+      const strong = document.createElement("strong");
+      strong.textContent = value;
+      const span = document.createElement("span");
+      span.textContent = label;
+      li.append(strong, span);
+      return li;
     }
 
     async function render() {
-      const res = await fetch("manifest.json", { cache: "no-store" });
-      const items = await res.json();
+      const items = await Site.loadManifest();
 
       if (items.length === 0) {
         document.querySelector(".empty").hidden = false;
         return;
       }
 
+      const counts = {};
       for (const kind of ["presentation", "article"]) {
         const section = document.getElementById(kind + "s");
         const matching = items.filter((i) => i.kind === kind);
+        counts[kind] = matching.length;
         if (matching.length === 0) continue;
-        section.querySelector(".list").append(...matching.map(row));
+        section.querySelector(".grid").append(...matching.map(Site.card));
         section.hidden = false;
       }
+
+      const stats = document.getElementById("stats");
+      stats.append(
+        stat(counts.presentation, counts.presentation === 1 ? "Presentation" : "Presentations"),
+        stat(counts.article, counts.article === 1 ? "Article" : "Articles")
+      );
+      stats.hidden = false;
     }
 
     render();

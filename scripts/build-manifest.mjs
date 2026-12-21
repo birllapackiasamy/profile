@@ -37,6 +37,16 @@ function decodeEntities(text) {
     .replace(/&amp;/g, "&");
 }
 
+// ~220 words per minute, counting only the article body (<div class="prose">).
+function estimateReadingMinutes(html) {
+  const start = html.indexOf('class="prose"');
+  const end = html.indexOf("</article>", start);
+  const body = start === -1 ? html : html.slice(start, end === -1 ? undefined : end);
+  const text = body.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ");
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
+}
+
 function readEntries({ kind, dir }) {
   const fullDir = join(ROOT, dir);
   if (!existsSync(fullDir)) return [];
@@ -50,6 +60,8 @@ function readEntries({ kind, dir }) {
       const parsed = metaDate ? new Date(metaDate) : null;
       const date = parsed && !Number.isNaN(parsed.getTime()) ? parsed : statSync(fullPath).mtime;
       const description = extractMeta(html, "description");
+      // Reading time is only meaningful for articles (presentations are slides).
+      const readingMinutes = kind === "article" ? estimateReadingMinutes(html) : null;
       return {
         kind,
         file,
@@ -57,6 +69,7 @@ function readEntries({ kind, dir }) {
         title: decodeEntities(extractTitle(html, file.replace(/\.html$/, ""))),
         description: description ? decodeEntities(description) : null,
         date: date.toISOString(),
+        readingMinutes,
       };
     });
 }

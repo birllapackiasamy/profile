@@ -17,6 +17,15 @@ git push
 
 GitHub Actions rebuilds the listing and redeploys automatically. The new presentation appears on the homepage within a minute or two.
 
+Optional, in the presentation's `<head>`: `<meta name="date" content="YYYY-MM-DD">` (the date shown on the card; otherwise the file's date is used) and `<meta name="description" content="...">` (the card summary).
+
+## Site layout
+
+- `index.html`: homepage (hero plus a card grid built from `manifest.json`).
+- `style.css`, `site.js`: shared design, header/footer, article colour themes, reading progress and "Keep reading" cards.
+- `articles/`: article pages (imported from Medium). Each has a `<div class="prose">` body, a `date` and a `description` meta.
+- `presentations/`: standalone slide decks, shown as cards that open in a new tab.
+
 ## Preview locally
 
 ```bash
